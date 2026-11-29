@@ -1,0 +1,879 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rootelo • Homelands</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+
+    <link rel="stylesheet" href="../static/style.css">
+    
+    <style>
+        :root {
+			/* --- 1. LAYOUT CONFIG (Automatic loop) --- */
+			
+			--window-max-width: clamp(600px, 60vw, 1600px);
+			
+			--window-padding: clamp(20px, 2.5vw, 40px);
+			
+			--window-gap: 20px;
+			
+
+			/* --- 2. TYPOGRAPHY (Automatic loop) --- */
+			
+			--font-title: 'Fraunces', serif;
+			
+			--font-ui: 'Inter', sans-serif;
+			
+			--font-mono: 'JetBrains Mono', monospace;
+			
+			--font-hand: 'Segoe Print', 'Bradley Hand', 'Apple Chancery', 'Comic Sans MS', cursive;
+			
+			--bold: 900;
+			
+			--medium: 600;
+			
+			--normal: 400;
+			
+			--size-xxs: 0.65rem;
+			
+			--size-xs: 0.75rem;
+			
+			--size-sm: 0.85rem;
+			
+			--size-modal: 0.90rem;
+			
+			--size-base: 0.95rem;
+			
+			--size-md: 1.2rem;
+			
+			--size-lg: 2.0rem;
+			
+			--size-xl: 2.5rem;
+			
+			--size-display: 2.8rem;
+			
+			--track-slight: 0.5px;
+			
+			--track-wide: 1px;
+			
+			--track-display: 4px;
+			
+
+			/* --- 3. GLOBAL UI (Automatic loop) --- */
+			
+			--bg-overlay-top: rgba(0, 0, 0, 0.1);
+			
+			--bg-overlay-bottom: rgba(0, 0, 0, 0.8);
+			
+			--bg-container: #1c1c1c;
+			
+			--bg-surface: rgba(255, 255, 255, 0.03);
+			
+			--bg-hover: rgba(255, 255, 255, 0.08);
+			
+			--border-soft: #333333;
+			
+			--border-dark: rgba(0, 0, 0, 0.4);
+			
+			--border-light: rgba(255, 255, 255, 0.05);
+			
+			--glass-bg: #1c1c1cd9;
+			
+			--glass-border: rgba(255, 255, 255, 0.08);
+			
+			--glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+			
+			--text-bright: #ffffff;
+			
+			--text-main: #E0E0E0;
+			
+			--text-muted: #A0A0A0;
+			
+			--text-dark: #111111;
+			
+			--dt-table-bg: rgba(0, 0, 0, 0.15);
+			
+			--dt-header-bg: rgba(0, 0, 0, 0.25);
+			
+			--dt-row-border: rgba(255, 255, 255, 0.03);
+			
+			--dt-row-hover: rgba(255, 255, 255, 0.07);
+			
+			--dt-input-bg: rgba(0, 0, 0, 0.2);
+			
+
+			/* --- 4. TIER DYNAMICS (Loop with logic) --- */
+			
+			--color-bird: #7AB5E0;
+			--color-bird-bg: #7AB5E014;
+			
+			--color-fox: #E55555;
+			--color-fox-bg: #E5555514;
+			
+			--color-rabbit: #F2C14E;
+			--color-rabbit-bg: #F2C14E14;
+			
+			--color-mouse: #F49E52;
+			--color-mouse-bg: #F49E5214;
+			
+			--color-squirrel: #94C160;
+			--color-squirrel-bg: #94C16014;
+			
+			--color-stag: #C686FF;
+			--color-stag-bg: #C686FF14;
+			
+			--color-bear: #ffffff;
+			--color-bear-bg: #ffffff14;
+			
+			--color-frog: #7B7D10;
+			--color-frog-bg: #7B7D1014;
+			
+			--color-default: #ffffff;
+			--color-default-bg: #ffffff14;
+			
+
+			/* --- 5. PAGE THEME --- */
+			--main-color: #7B7D10;
+		}
+    </style>
+	
+	
+	<meta name="robots" content="noindex, follow">
+	
+	
+	<meta name="google-site-verification" content="xNfE9mY0Df8BsQAl4g5S0I_C4MvFC8nnJVNVWJJpqAg" />
+
+	
+	<meta name="description" content="Unveiling player allegiances and&nbsp;the&nbsp;Woodland’s&nbsp;social&nbsp;fabric.">
+	
+
+	<!-- Open Graph Metadata -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://tricholome.github.io/rootelo-dev/network.html">
+	<meta property="og:site_name" content="ROOTELO • A Metric of Woodland Skill and Will">
+	<meta property="og:title" content="Homelands">
+	<meta property="og:description" content="Unveiling player allegiances and the Woodland’s social fabric.">
+	<meta property="og:image" content="https://tricholome.github.io/rootelo-dev/assets/meta/network-preview.webp">
+	
+	<link rel="icon" type="image/png" sizes="192x192" href="https://tricholome.github.io/rootelo-dev/assets/meta/favicon.png">
+	<link rel="icon" type="image/svg+xml" href="../assets/meta/favicon.svg">
+	<link rel="apple-touch-icon" href="https://tricholome.github.io/rootelo-dev/assets/meta/favicon.png">
+
+    
+	
+</head>
+
+<body class=" homelands-mode" data-page="network" data-section="network">
+	<script>
+		(function() {
+			const page = document.body.dataset.page;
+			if (page !== 'index' && page !== 'network' && page !== 'homelands') {
+				sessionStorage.removeItem('spotFrogs');
+			}
+			else if (page === 'index' && sessionStorage.getItem('spotFrogs') === 'true') {
+				document.body.classList.add('homelands-mode');
+			}
+		})();
+	</script>
+		
+    <div class="container">
+	
+        <header class="app-banner window-box">
+		
+            <!-- 1. STANDARD BANNER -->
+            <div class="banner-container banner-standard">
+                <div class="banner-icons left">
+                    <a href="javascript:void(0)" onclick="openTierModal('stag')" class="tooltip-link js-double-tap banner-icon-stag">
+                        <img src="../assets/icons/stag.webp" alt="Stag">
+                        <span class="tooltip-text"><strong class="tier-stag">Stag (1600+)</strong> — The Legend</span>
+                    </a>
+					<a href="javascript:void(0)" onclick="openTierModal('bird')" class="tooltip-link js-double-tap">
+                        <img src="../assets/icons/bird.webp" alt="Bird">
+                        <span class="tooltip-text"><strong class="tier-bird">Bird (1500+)</strong> — The Grandmasters</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openTierModal('fox')" class="tooltip-link js-double-tap">
+                        <img src="../assets/icons/fox.webp" alt="Fox">
+                        <span class="tooltip-text"><strong class="tier-fox">Fox (1400+)</strong> — The Cunning Tacticians</span>
+                    </a>
+                </div>
+                <div class="banner-center">
+                    <h1 class="site-title">ROOTELO</h1>
+                    <p class="site-subtitle">A Metric of Woodland&nbsp;Skill&nbsp;and&nbsp;Will</p>
+                </div>
+                <div class="banner-icons right">
+                    <a href="javascript:void(0)" onclick="openTierModal('rabbit')" class="tooltip-link js-double-tap">
+                        <img src="../assets/icons/rabbit.webp" alt="Rabbit">
+                        <span class="tooltip-text"><strong class="tier-rabbit">Rabbit (1300+)</strong> — The Agile Contenders</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openTierModal('mouse')" class="tooltip-link js-double-tap">
+                        <img src="../assets/icons/mouse.webp" alt="Mouse">
+                        <span class="tooltip-text"><strong class="tier-mouse">Mouse (1200+)</strong> — The Steady Foragers</span>
+                    </a>
+					<a href="javascript:void(0)" onclick="openTierModal('squirrel')" class="tooltip-link js-double-tap banner-icon-squirrel">
+                        <img src="../assets/icons/squirrel.webp" alt="Squirrel">
+                        <span class="tooltip-text"><strong class="tier-squirrel">Squirrel (&lt; 1200)</strong> — The Hapless Stragglers</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. HOMELANDS BANNER -->
+            <div class="banner-container banner-homelands">
+                <div class="banner-icons left">
+                    <a href="javascript:void(0)" onclick="openTierModal('frog')" class="tooltip-link js-double-tap slot-bird">
+                        <img src="../assets/icons/bird.webp" alt="Bird" class="base-icon">
+                        <img src="../assets/icons/frog.webp" alt="Frog" class="frog-icon">
+                        <span class="tooltip-text"><strong class="tier-frog">Frog</strong> — The Homeland Heralds</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openTierModal('frog')" class="tooltip-link js-double-tap slot-fox">
+                        <img src="../assets/icons/fox.webp" alt="Fox" class="base-icon">
+                        <img src="../assets/icons/frog.webp" alt="Frog" class="frog-icon">
+                        <span class="tooltip-text"><strong class="tier-frog">Frog</strong> — The Homeland Heralds</span>
+                    </a>
+                </div>
+
+                <div class="banner-center">
+                    <h1 class="site-title">ROOTELO</h1>
+                    <p class="site-subtitle">A Metric of Woodland&nbsp;Skill&nbsp;and&nbsp;Will</p>
+                </div>
+
+                <div class="banner-icons right">
+                    <a href="javascript:void(0)" onclick="openTierModal('frog')" class="tooltip-link js-double-tap slot-rabbit">
+                        <img src="../assets/icons/rabbit.webp" alt="Rabbit" class="base-icon">
+                        <img src="../assets/icons/frog.webp" alt="Frog" class="frog-icon">
+                        <span class="tooltip-text"><strong class="tier-frog">Frog</strong> — The Homeland Heralds</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="openTierModal('frog')" class="tooltip-link js-double-tap slot-mouse">
+                        <img src="../assets/icons/mouse.webp" alt="Mouse" class="base-icon">
+                        <img src="../assets/icons/frog.webp" alt="Frog" class="frog-icon">
+                        <span class="tooltip-text"><strong class="tier-frog">Frog</strong> — The Homeland Heralds</span>
+                    </a>
+                </div>
+            </div>
+			
+            <div class="nav-separator"></div>
+
+            <!-- 1. STANDARD NAVIGATION -->
+            <nav class="nav-standard">
+				
+
+				
+					
+						
+					
+					
+					<a href="index.html" class="">Leaderboard</a>
+				
+					
+						
+					
+					
+					<a href="matches.html" class="">Top Tables</a>
+				
+					
+						
+					
+					
+					<a href="trends.html" class="">Player's Journey</a>
+				
+					
+						
+					
+					
+					<a href="about.html" class="">Codex</a>
+				
+				<a href="cache.html" class="nav-secret ">Undergrowth</a>
+			</nav>
+
+            <!-- 2. HOMELANDS NAVIGATION -->
+			<nav id="homelandsNav" class="nav-homelands">
+				<a href="index.html" class="homelands-tab-link ">Leaderboard</a>
+				<a href="network.html#map" class="homelands-tab-link active" data-tab="map">Homelands</a>
+				<a href="network.html#circle" class="homelands-tab-link" data-tab="circle">Player's Circle</a>
+				<a href="homelands.html" class="homelands-tab-link ">Codex</a>
+			</nav>
+			
+        </header>
+        
+        <div class="screen-deco right-deco">
+			
+				<img src="../assets/images/homelands_img_right.webp" alt="Decoration Right">
+			
+		</div>
+
+        <div id="view" class="app-viewport window-box">
+            <header class="page-intro">
+				<h2>Homelands</h2>
+				<p>Unveiling player allegiances and&nbsp;the&nbsp;Woodland’s&nbsp;social&nbsp;fabric.</p>
+
+				
+				
+				
+
+				<div class="season-selector-group">
+				
+					
+					<div class="season-selector">
+						<label class="season-label" for="leagueSelect">League</label>
+						<select id="leagueSelect" name="league" onchange="if (this.value) window.location.href=this.value;">
+							
+								
+								<option value=".././network.html"
+										
+										
+										>
+									ROOT DIGITAL LEAGUE
+								</option>
+							
+								
+								<option value="../hoot/network.html"
+										
+										selected
+										>
+									HOOT RANKINGS
+								</option>
+							
+						</select>	
+					</div>
+					
+				
+					
+
+					
+					<div class="season-selector">
+						<span class="season-label">Player</span>
+						<div class="search-box">
+							<input type="search" id="playerName" list="playerAutocompleteList" value="" placeholder="Search..." autocomplete="off">
+							<datalist id="playerAutocompleteList">
+								
+									
+										<option value=".doe"></option>
+									
+										<option value="aaron_dangerman"></option>
+									
+										<option value="abbreviatedman (he/him)"></option>
+									
+										<option value="Aedalus"></option>
+									
+										<option value="Aeliott"></option>
+									
+										<option value="Agent Narcos"></option>
+									
+										<option value="AnOkayPotato"></option>
+									
+										<option value="batmaster"></option>
+									
+										<option value="bendn"></option>
+									
+										<option value="benssoon"></option>
+									
+										<option value="BlazeBoy"></option>
+									
+										<option value="Briony"></option>
+									
+										<option value="bunniesandcandy"></option>
+									
+										<option value="Bustin"></option>
+									
+										<option value="BW"></option>
+									
+										<option value="calvinfunfun"></option>
+									
+										<option value="Canyon"></option>
+									
+										<option value="Catzador"></option>
+									
+										<option value="ChefBoyardee"></option>
+									
+										<option value="Chicken_X"></option>
+									
+										<option value="ChopieTheCat"></option>
+									
+										<option value="clinicalindication"></option>
+									
+										<option value="Cookies"></option>
+									
+										<option value="Coola101"></option>
+									
+										<option value="Cosmic Cant"></option>
+									
+										<option value="countthemsheep"></option>
+									
+										<option value="coyote"></option>
+									
+										<option value="CUA"></option>
+									
+										<option value="Dark Owl"></option>
+									
+										<option value="darkcat9000"></option>
+									
+										<option value="Darkwonderer"></option>
+									
+										<option value="DarthPuniceus (MonteCristo24601)"></option>
+									
+										<option value="Davee_39"></option>
+									
+										<option value="Dekiru"></option>
+									
+										<option value="DemaRogue"></option>
+									
+										<option value="Dias"></option>
+									
+										<option value="Dr. Seal"></option>
+									
+										<option value="Eletto21"></option>
+									
+										<option value="Empress Octavia"></option>
+									
+										<option value="EnzotheBenzo"></option>
+									
+										<option value="euler's fool"></option>
+									
+										<option value="Extortionator (AUS)"></option>
+									
+										<option value="fajfar"></option>
+									
+										<option value="fraaab"></option>
+									
+										<option value="Geetus"></option>
+									
+										<option value="Gregoola"></option>
+									
+										<option value="Happy^!"></option>
+									
+										<option value="Hasan"></option>
+									
+										<option value="House Addict"></option>
+									
+										<option value="Hurple"></option>
+									
+										<option value="Hồ Hà Nguyễn"></option>
+									
+										<option value="IcarusPanda (cringelordirl)"></option>
+									
+										<option value="icedryst"></option>
+									
+										<option value="IceeCream"></option>
+									
+										<option value="idyll"></option>
+									
+										<option value="Itay Chang"></option>
+									
+										<option value="jakattak14"></option>
+									
+										<option value="Jalapeno"></option>
+									
+										<option value="jazmorow"></option>
+									
+										<option value="Jed"></option>
+									
+										<option value="jermcurry"></option>
+									
+										<option value="jonismiff"></option>
+									
+										<option value="kaiser"></option>
+									
+										<option value="Kernel_"></option>
+									
+										<option value="Kethem"></option>
+									
+										<option value="KeyserSoze"></option>
+									
+										<option value="khaanh"></option>
+									
+										<option value="KingLuigiNL"></option>
+									
+										<option value="Kvan_"></option>
+									
+										<option value="KyloBot"></option>
+									
+										<option value="lazarus210"></option>
+									
+										<option value="Lilac Teddy Bear"></option>
+									
+										<option value="Litch Queen of Hyena Necrocracy"></option>
+									
+										<option value="Lobster (GMT-4)(Indiana)"></option>
+									
+										<option value="lumpyprol"></option>
+									
+										<option value="Lylethebrick"></option>
+									
+										<option value="MagicDream"></option>
+									
+										<option value="magiczamboni"></option>
+									
+										<option value="Malleable Frog"></option>
+									
+										<option value="MarcustheCat"></option>
+									
+										<option value="Matthijs"></option>
+									
+										<option value="mcauthor"></option>
+									
+										<option value="MentalMendel"></option>
+									
+										<option value="Meryn"></option>
+									
+										<option value="militech2078"></option>
+									
+										<option value="Moss"></option>
+									
+										<option value="MrDrouf"></option>
+									
+										<option value="MrKent (UTC+7)"></option>
+									
+										<option value="mwalt92"></option>
+									
+										<option value="Nadav253"></option>
+									
+										<option value="NadtyLite"></option>
+									
+										<option value="NattyKash"></option>
+									
+										<option value="North Abbot (he/him/his)"></option>
+									
+										<option value="nvt2508"></option>
+									
+										<option value="pheobii"></option>
+									
+										<option value="Piechu"></option>
+									
+										<option value="Plasma"></option>
+									
+										<option value="plegbot"></option>
+									
+										<option value="PokerFace126"></option>
+									
+										<option value="pooge"></option>
+									
+										<option value="punkstarman"></option>
+									
+										<option value="Purplefrowns"></option>
+									
+										<option value="pwarren8590"></option>
+									
+										<option value="Quents"></option>
+									
+										<option value="RabbitWarlord"></option>
+									
+										<option value="radiantchaos"></option>
+									
+										<option value="Requiem"></option>
+									
+										<option value="Rho Sternjäger"></option>
+									
+										<option value="Rish"></option>
+									
+										<option value="Riverman(luigi)"></option>
+									
+										<option value="RondamGemas"></option>
+									
+										<option value="Sai S D"></option>
+									
+										<option value="salo_solomon"></option>
+									
+										<option value="Schkitz"></option>
+									
+										<option value="Schnaga"></option>
+									
+										<option value="scotchbonnet"></option>
+									
+										<option value="sda1611"></option>
+									
+										<option value="SEironed"></option>
+									
+										<option value="Sharkat"></option>
+									
+										<option value="Silver"></option>
+									
+										<option value="Simber"></option>
+									
+										<option value="Slaith"></option>
+									
+										<option value="smeichel"></option>
+									
+										<option value="SNCuller"></option>
+									
+										<option value="SSSS"></option>
+									
+										<option value="Starhard_Fishrinse"></option>
+									
+										<option value="stephkuriboh"></option>
+									
+										<option value="stockbot"></option>
+									
+										<option value="SugieCube"></option>
+									
+										<option value="SunkistDragon"></option>
+									
+										<option value="Sweenss"></option>
+									
+										<option value="talleyrand19"></option>
+									
+										<option value="tentacultist_"></option>
+									
+										<option value="theSOFLY"></option>
+									
+										<option value="Thewy"></option>
+									
+										<option value="Thungon"></option>
+									
+										<option value="trippingrannys"></option>
+									
+										<option value="True American Patriot"></option>
+									
+										<option value="Tungsten"></option>
+									
+										<option value="turmoilbyrd"></option>
+									
+										<option value="uwtron"></option>
+									
+										<option value="WillRevolt"></option>
+									
+										<option value="WyvernElement"></option>
+									
+										<option value="xinoehp512"></option>
+									
+										<option value="XpertAcorn"></option>
+									
+										<option value="Zaandaa"></option>
+									
+								
+							</datalist>
+							<a id="root-db-btn" 
+							   href="#" 
+							   target="_blank" 
+							   rel="noopener noreferrer" 
+							   class="db-btn js-double-tap disabled" 
+							   aria-label="View profile on The Root Database">
+							   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+								 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+							   </svg>
+							   <span class="tooltip-text">View profile on The Root Database</span>
+							</a>
+						</div>
+					</div>
+					
+				</div>
+			</header>
+			
+            <main>
+                
+	<div id="networkWrapper" class="network-container" data-view="hm">
+
+		<div id="tribeMapContainer" class="tribe-map-container">
+			<div class="tribe-map-hud-meta">
+				<div id="tribeMapTitle" class="tribe-map-title"></div>
+				<div id="tribeMapLegend" class="tribe-map-legend"></div>
+			</div>
+			<div id="tribeMapLedger" class="tribe-map-ledger"></div>
+			<svg id="tribeMapSvg" class="tribe-map-svg">
+				<g class="links-layer"></g>
+				<g class="nodes-layer"></g>
+			</svg>
+		</div>
+		
+		<div id="dateControls" class="date-controls">
+			<button id="earliestDateBtn" class="btn">&laquo;<span class="tooltip-text">Earliest Date</span></button>
+			<button id="prevDateBtn" class="btn">&lsaquo;<span class="tooltip-text">Previous Day</span></button>
+			<input type="date" id="datePicker" class="date-picker">
+			<button id="nextDateBtn" class="btn">&rsaquo;<span class="tooltip-text">Next Day</span></button>
+			<button id="latestDateBtn" class="btn">&raquo;<span class="tooltip-text">Latest Date</span></button>
+		</div>
+
+	</div>
+
+            </main>
+			
+			<div class="footer-table">
+				
+			</div>
+			
+        </div>
+        
+        <div class="screen-deco left-deco">
+			
+				<img src="../assets/images/homelands_img_left.webp" alt="Decoration Left">
+			
+		</div>
+
+        <footer class="app-footer window-box">
+			<div class="footer-content">
+				<div class="footer-credits">
+					<span>Powered by <strong>Tʀɪᴄʜᴏʟᴏᴍᴇ</strong></span>
+					<span>Woodland visions by
+						<a class="cl" href="../cache.html">𝕩𝕝𝕦𝕖𝕧𝕚</a>
+						<a class="insta" href="https://www.instagram.com/xluevi.art/" target="_blank" aria-label="Instagram de xluevi">
+							<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+								<rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+								<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+								<line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+							</svg>
+						</a>
+					</span>
+				</div>
+				<div class="footer-date">Updated on 2026-11-29 15:04 UTC</div>
+			</div>
+		</footer>
+    </div>
+    
+    <div id="tierModal" class="modal-overlay">
+		<div class="modal-content window-box">
+			<button class="modal-close" aria-label="Close">&times;</button>
+			<div id="modalBody">
+				<div class="modal-image-side">
+					<img id="modalIcon" src="" alt="Tier Icon">
+					<img id="modalCrown" src="" alt="Crown">
+				</div>
+				
+				<div class="modal-text-side">
+					<a id="modalSupporterLeft" class="modal-supporter left" href="#" title="">
+						<img src="" alt="">
+					</a>
+					<a id="modalSupporterRight" class="modal-supporter right" href="#" title="">
+						<img src="" alt="">
+					</a>
+
+					<div class="title-row">
+						<h2 id="modalTitle"></h2>
+						<h3 id="modalElo"></h3>
+					</div>
+					<div id="modalSubtitle"></div>
+					<div class="modal-divider"></div>
+					<div id="modalText"></div>
+					<div id="modalFinal"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div id="mystic-gate"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+	<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    
+    <script>
+		window.PLAYER_PROFILE_MAP = {"Kvan_": "kvan", "Moss": "mossfusion", ".doe": "doe", "IcarusPanda (cringelordirl)": "icaruspanda", "SugieCube": "sugie", "Thewy": "thewy", "Cookies": "gmoa", "Malleable Frog": "flowercardianwillow", "Rho Sternj\u00e4ger": "rho_sternjaeger", "Nadav253": "nadav253_57576", "Schkitz": "schkitz", "stephkuriboh": "stephkuriboh", "SNCuller": "snculler", "NadtyLite": "cbernadt", "bendn": "bendn", "icedryst": "icedryst", "calvinfunfun": "calvinfun", "BlazeBoy": "blazeboy0784", "Lylethebrick": "lylethebrick-1438", "EnzotheBenzo": "enzothebenzo", "uwtron": "uwtron", "sda1611": "sda1611", "Simber": "simber_2925", "SSSS": "supersupersupportivesupporter", "xinoehp512": "xinoehp512", "Aedalus": "aedalus", "SEironed": "seironed", "lazarus210": "lazarus210", "MrKent (UTC+7)": "rootvietnam", "Requiem": "6requiem", "Plasma": "plasma", "Schnaga": "malefic7m", "Hurple": "hurple0", "Sweenss": "sweenss", "tentacultist_": "tentacultist", "idyll": "idyll", "darkcat9000": "mes10", "nvt2508": "nvt2508_78037", "magiczamboni": "magiczamboni", "H\u1ed3 H\u00e0 Nguy\u1ec5n": "hohanguyen2451", "salo_solomon": "salo_solomon", "WyvernElement": "wyvernelement", "Rish": "rish", "Thungon": "thungon", "khaanh": "khaanh", "scotchbonnet": "scotchbonnet11", "Empress Octavia": "empress_octavia", "pwarren8590": "pwarren8590", "Jalapeno": "jalapeno", "Agent Narcos": "meisnertechnique", "trippingrannys": "trippingrannys", "Kethem": "kethem", "smeichel": "smeichel", "MagicDream": "magicdream", "Jed": "jorbbb", "KeyserSoze": "stoneofjas", "SunkistDragon": "sunkistdragon", "ChefBoyardee": "chefboyardee8120", "mcauthor": "mcauthor", "Davee_39": "davee_39", "benssoon": "benssoon", "lumpyprol": "lumpyprol", "Geetus": "glisteninggeetus", "DemaRogue": "jaredjm41", "NattyKash": "nattykash", "euler's fool": "eulers_fool", "Dark Owl": "dark_owl", "Chicken_X": "chicken_x", "WillRevolt": "willrevolt", "DarthPuniceus (MonteCristo24601)": "darthpuniceus", "CUA": "powerful_dragon_23094", "Silver": "silver", "punkstarman": "punkstarman", "stockbot": "stockbot", "bunniesandcandy": "bunniesandcandy", "fraaab": "fraaab", "KyloBot": "kylobot", "XpertAcorn": "xpertacorn", "mwalt92": "mwalt92", "Catzador": "catzador", "BW": "bw", "MentalMendel": "mentalmendel", "kaiser": "victorvee", "MarcustheCat": "marcusthecat", "Darkwonderer": "darkwonderer", "Starhard_Fishrinse": "starhardfishrinse", "True American Patriot": "commanderasn", "plegbot": "plegbot", "fajfar": "fajfar", "North Abbot (he/him/his)": "northabbot", "Sai S D": "saisanthand", "pheobii": "pheobii", "Piechu": "piechu28", "talleyrand19": "talleyrand19", "Slaith": "slaith", "KingLuigiNL": "kingluiginl", "Zaandaa": "zaandaa", "Aeliott": "aeliott", "Coola101": "coola101", "jazmorow": "jazmorow", "Tungsten": "tungsten", "Lobster (GMT-4)(Indiana)": "lesslobster", "abbreviatedman (he/him)": "abbreviatedman", "turmoilbyrd": "turmoilbyrd", "Riverman(luigi)": "riverman", "AnOkayPotato": "anokaypotato-4405", "jakattak14": "jakattak14", "Quents": "quents1493", "jermcurry": "jermcurry", "Lilac Teddy Bear": "lilacteddybear", "militech2078": "militech2078", "Extortionator (AUS)": "extortionator", "radiantchaos": "radiantchaos", "pooge": "pooge", "MrDrouf": "mrdrouf", "Gregoola": "gregoola", "Cosmic Cant": "cosmiccant", "Happy^!": "happy4320", "Dekiru": "dekiru", "Matthijs": "luengi", "coyote": "gcoyote", "aaron_dangerman": "aaron_dangerman", "Eletto21": "eletto21", "RabbitWarlord": "rabbitwarlord", "Litch Queen of Hyena Necrocracy": "green_flame", "theSOFLY": "thesofly", "Sharkat": "sharkat", "batmaster": "batmaster", "House Addict": "beans8201", "PokerFace126": "pokerface126_11986", "ChopieTheCat": "chopiethecat", "Dr. Seal": "drseal", "countthemsheep": "countthemsheep", "Bustin": "bustin", "Kernel_": "kernel", "Meryn": "meryn", "Purplefrowns": "purplefrowns", "IceeCream": "iceecream", "Dias": "niasdias", "Itay Chang": "itaychang", "Hasan": "g7asan", "Briony": "ashadeferal", "Canyon": "canyon", "clinicalindication": "clinicalindication", "RondamGemas": "rondamgemas", "jonismiff": "jonismiff"};
+		window.PLAYER_DATA_MAP = {"lazarus210": {"elo": 1247, "games": 4, "is_ranked": false}, "Hasan": {"elo": 1163, "games": 3, "is_ranked": false}, "militech2078": {"elo": 1138, "games": 6, "is_ranked": false}, "MrDrouf": {"elo": 1223, "games": 29, "is_ranked": false}, "pwarren8590": {"elo": 1164, "games": 8, "is_ranked": false}, "scotchbonnet": {"elo": 1237, "games": 16, "is_ranked": false}, "Kvan_": {"elo": 1138, "games": 6, "is_ranked": false}, "turmoilbyrd": {"elo": 1165, "games": 3, "is_ranked": false}, "CUA": {"elo": 1165, "games": 3, "is_ranked": false}, "Nadav253": {"elo": 1267, "games": 14, "is_ranked": false}, "RabbitWarlord": {"elo": 1161, "games": 8, "is_ranked": false}, "aaron_dangerman": {"elo": 1190, "games": 5, "is_ranked": false}, "trippingrannys": {"elo": 1246, "games": 16, "is_ranked": false}, "Starhard_Fishrinse": {"elo": 1118, "games": 9, "is_ranked": false}, "Chicken_X": {"elo": 1300, "games": 17, "is_ranked": false}, "coyote": {"elo": 1273, "games": 6, "is_ranked": false}, "Cosmic Cant": {"elo": 1249, "games": 18, "is_ranked": false}, "talleyrand19": {"elo": 1317, "games": 13, "is_ranked": false}, "uwtron": {"elo": 1357, "games": 23, "is_ranked": false}, "xinoehp512": {"elo": 1282, "games": 5, "is_ranked": false}, "Gregoola": {"elo": 1254, "games": 14, "is_ranked": false}, "Silver": {"elo": 1188, "games": 5, "is_ranked": false}, "KingLuigiNL": {"elo": 1164, "games": 3, "is_ranked": false}, "punkstarman": {"elo": 1163, "games": 3, "is_ranked": false}, "DarthPuniceus (MonteCristo24601)": {"elo": 1212, "games": 15, "is_ranked": false}, "lumpyprol": {"elo": 1214, "games": 13, "is_ranked": false}, "clinicalindication": {"elo": 1190, "games": 5, "is_ranked": false}, "Slaith": {"elo": 1321, "games": 16, "is_ranked": false}, "Eletto21": {"elo": 1266, "games": 19, "is_ranked": false}, "PokerFace126": {"elo": 1239, "games": 24, "is_ranked": false}, "Lylethebrick": {"elo": 1308, "games": 17, "is_ranked": false}, "Jed": {"elo": 1190, "games": 5, "is_ranked": false}, "BW": {"elo": 1414, "games": 58, "is_ranked": false}, "magiczamboni": {"elo": 1167, "games": 3, "is_ranked": false}, "bunniesandcandy": {"elo": 1202, "games": 4, "is_ranked": false}, "SNCuller": {"elo": 1258, "games": 17, "is_ranked": false}, "jakattak14": {"elo": 1227, "games": 6, "is_ranked": false}, "Davee_39": {"elo": 1213, "games": 7, "is_ranked": false}, "Kethem": {"elo": 1249, "games": 4, "is_ranked": false}, "Hurple": {"elo": 1140, "games": 6, "is_ranked": false}, ".doe": {"elo": 1189, "games": 5, "is_ranked": false}, "sda1611": {"elo": 1279, "games": 5, "is_ranked": false}, "Riverman(luigi)": {"elo": 1121, "games": 9, "is_ranked": false}, "Cookies": {"elo": 1141, "games": 10, "is_ranked": false}, "jonismiff": {"elo": 1167, "games": 3, "is_ranked": false}, "fajfar": {"elo": 1167, "games": 3, "is_ranked": false}, "Briony": {"elo": 1198, "games": 4, "is_ranked": false}, "Coola101": {"elo": 1166, "games": 3, "is_ranked": false}, "Simber": {"elo": 1263, "games": 17, "is_ranked": false}, "Litch Queen of Hyena Necrocracy": {"elo": 1191, "games": 5, "is_ranked": false}, "theSOFLY": {"elo": 1175, "games": 2, "is_ranked": false}, "RondamGemas": {"elo": 1166, "games": 3, "is_ranked": false}, "benssoon": {"elo": 1164, "games": 3, "is_ranked": false}, "pooge": {"elo": 1167, "games": 16, "is_ranked": false}, "salo_solomon": {"elo": 1153, "games": 4, "is_ranked": false}, "Schnaga": {"elo": 1128, "games": 16, "is_ranked": false}, "True American Patriot": {"elo": 1277, "games": 13, "is_ranked": false}, "KeyserSoze": {"elo": 1194, "games": 11, "is_ranked": false}, "plegbot": {"elo": 1200, "games": 4, "is_ranked": false}, "MentalMendel": {"elo": 1089, "games": 32, "is_ranked": false}, "abbreviatedman (he/him)": {"elo": 1207, "games": 12, "is_ranked": false}, "idyll": {"elo": 1164, "games": 3, "is_ranked": false}, "fraaab": {"elo": 1140, "games": 6, "is_ranked": false}, "euler's fool": {"elo": 1152, "games": 10, "is_ranked": false}, "ChefBoyardee": {"elo": 1200, "games": 4, "is_ranked": false}, "MrKent (UTC+7)": {"elo": 1209, "games": 21, "is_ranked": false}, "Quents": {"elo": 1165, "games": 3, "is_ranked": false}, "Aedalus": {"elo": 1205, "games": 17, "is_ranked": false}, "Piechu": {"elo": 1185, "games": 11, "is_ranked": false}, "mwalt92": {"elo": 1167, "games": 3, "is_ranked": false}, "stockbot": {"elo": 1190, "games": 5, "is_ranked": false}, "Jalapeno": {"elo": 1169, "games": 3, "is_ranked": false}, "Moss": {"elo": 1168, "games": 3, "is_ranked": false}, "IceeCream": {"elo": 1165, "games": 3, "is_ranked": false}, "WyvernElement": {"elo": 1365, "games": 12, "is_ranked": false}, "Tungsten": {"elo": 1203, "games": 4, "is_ranked": false}, "WillRevolt": {"elo": 1202, "games": 8, "is_ranked": false}, "Requiem": {"elo": 1126, "games": 9, "is_ranked": false}, "batmaster": {"elo": 1164, "games": 3, "is_ranked": false}, "Meryn": {"elo": 1297, "games": 13, "is_ranked": false}, "Dekiru": {"elo": 1229, "games": 6, "is_ranked": false}, "SEironed": {"elo": 1168, "games": 3, "is_ranked": false}, "KyloBot": {"elo": 1164, "games": 3, "is_ranked": false}, "kaiser": {"elo": 1234, "games": 22, "is_ranked": false}, "mcauthor": {"elo": 1193, "games": 5, "is_ranked": false}, "countthemsheep": {"elo": 1192, "games": 5, "is_ranked": false}, "House Addict": {"elo": 1166, "games": 3, "is_ranked": false}, "NattyKash": {"elo": 1191, "games": 15, "is_ranked": false}, "Dark Owl": {"elo": 1166, "games": 3, "is_ranked": false}, "DemaRogue": {"elo": 1189, "games": 20, "is_ranked": false}, "Darkwonderer": {"elo": 1203, "games": 4, "is_ranked": false}, "Extortionator (AUS)": {"elo": 1267, "games": 6, "is_ranked": false}, "Bustin": {"elo": 1186, "games": 1, "is_ranked": false}, "smeichel": {"elo": 1172, "games": 3, "is_ranked": false}, "Sweenss": {"elo": 1188, "games": 1, "is_ranked": false}, "Lobster (GMT-4)(Indiana)": {"elo": 1145, "games": 11, "is_ranked": false}, "AnOkayPotato": {"elo": 1167, "games": 3, "is_ranked": false}, "Zaandaa": {"elo": 1234, "games": 13, "is_ranked": false}, "jermcurry": {"elo": 1247, "games": 29, "is_ranked": false}, "nvt2508": {"elo": 1173, "games": 7, "is_ranked": false}, "Rho Sternj\u00e4ger": {"elo": 1187, "games": 1, "is_ranked": false}, "Aeliott": {"elo": 1224, "games": 2, "is_ranked": false}, "pheobii": {"elo": 1146, "games": 6, "is_ranked": false}, "NadtyLite": {"elo": 1205, "games": 4, "is_ranked": false}, "tentacultist_": {"elo": 1189, "games": 1, "is_ranked": false}, "MarcustheCat": {"elo": 1143, "games": 7, "is_ranked": false}, "SunkistDragon": {"elo": 1190, "games": 1, "is_ranked": false}, "Dr. Seal": {"elo": 1144, "games": 5, "is_ranked": false}, "Malleable Frog": {"elo": 1160, "games": 4, "is_ranked": false}, "Lilac Teddy Bear": {"elo": 1160, "games": 5, "is_ranked": false}, "IcarusPanda (cringelordirl)": {"elo": 1239, "games": 1, "is_ranked": false}, "calvinfunfun": {"elo": 1139, "games": 7, "is_ranked": false}, "stephkuriboh": {"elo": 1162, "games": 4, "is_ranked": false}, "darkcat9000": {"elo": 1190, "games": 6, "is_ranked": false}, "Thungon": {"elo": 1177, "games": 8, "is_ranked": false}, "Catzador": {"elo": 1166, "games": 3, "is_ranked": false}, "jazmorow": {"elo": 1338, "games": 4, "is_ranked": false}, "Rish": {"elo": 1170, "games": 3, "is_ranked": false}, "Plasma": {"elo": 1159, "games": 4, "is_ranked": false}, "Schkitz": {"elo": 1320, "games": 11, "is_ranked": false}, "radiantchaos": {"elo": 1167, "games": 3, "is_ranked": false}, "Matthijs": {"elo": 1163, "games": 3, "is_ranked": false}, "Itay Chang": {"elo": 1180, "games": 2, "is_ranked": false}, "Empress Octavia": {"elo": 1181, "games": 2, "is_ranked": false}, "MagicDream": {"elo": 1159, "games": 4, "is_ranked": false}, "Agent Narcos": {"elo": 1168, "games": 3, "is_ranked": false}, "H\u1ed3 H\u00e0 Nguy\u1ec5n": {"elo": 1167, "games": 3, "is_ranked": false}, "Dias": {"elo": 1165, "games": 3, "is_ranked": false}, "North Abbot (he/him/his)": {"elo": 1170, "games": 3, "is_ranked": false}, "BlazeBoy": {"elo": 1168, "games": 3, "is_ranked": false}, "Kernel_": {"elo": 1166, "games": 3, "is_ranked": false}, "EnzotheBenzo": {"elo": 1211, "games": 4, "is_ranked": false}, "bendn": {"elo": 1230, "games": 6, "is_ranked": false}, "SSSS": {"elo": 1299, "games": 4, "is_ranked": false}, "Purplefrowns": {"elo": 1204, "games": 4, "is_ranked": false}, "ChopieTheCat": {"elo": 1189, "games": 1, "is_ranked": false}, "Geetus": {"elo": 1214, "games": 3, "is_ranked": false}, "SugieCube": {"elo": 1225, "games": 7, "is_ranked": false}, "Sharkat": {"elo": 1164, "games": 3, "is_ranked": false}, "Thewy": {"elo": 1192, "games": 1, "is_ranked": false}, "XpertAcorn": {"elo": 1179, "games": 2, "is_ranked": false}, "Canyon": {"elo": 1181, "games": 2, "is_ranked": false}, "Sai S D": {"elo": 1190, "games": 1, "is_ranked": false}, "Happy^!": {"elo": 1190, "games": 1, "is_ranked": false}, "khaanh": {"elo": 1189, "games": 1, "is_ranked": false}, "icedryst": {"elo": 1239, "games": 1, "is_ranked": false}};
+		window.PROFILE_BASE_URL = "https://www.therootdatabase.com/profile";
+		window.K_CONFIG = {"exp_decay": 9.0, "k_cap_new": 50.0, "k_cap_ranked": 50.0, "k_floor": 25.0, "k_start": 50.0, "t_inactivity": 90};
+
+		const PATH_PREFIX = "../";
+
+		const CONFIG = {
+			colors: {"bear": "#ffffff", "bird": "#7AB5E0", "default": "#ffffff", "fox": "#E55555", "frog": "#7B7D10", "mouse": "#F49E52", "rabbit": "#F2C14E", "squirrel": "#94C160", "stag": "#C686FF"},
+			icons: {
+				
+					"bird": "../" + "assets/icons/bird.webp",
+				
+					"fox": "../" + "assets/icons/fox.webp",
+				
+					"rabbit": "../" + "assets/icons/rabbit.webp",
+				
+					"mouse": "../" + "assets/icons/mouse.webp",
+				
+					"squirrel": "../" + "assets/icons/squirrel.webp",
+				
+					"stag": "../" + "assets/icons/stag.webp",
+				
+					"bear": "../" + "assets/icons/bear.webp",
+				
+					"frog": "../" + "assets/icons/frog.webp",
+				
+			},
+			currentTier: "frog",
+			chartData: {},
+			champMatch: null
+		};
+		
+		const TIER_DATA = {
+			'bird': {
+				name: 'Bird',
+				elo: '1500+',
+				subtitle: 'The Grandmasters',
+				desc: 'These elite sovereigns sit at the absolute pinnacle of the Woodland canopy. Remaining on this prestigious throne is a dizzying battle against shifting winds and ambitious rivals. They rule the skies by maintaining flawless execution and unerring control under pressure.'
+			},
+			'fox': {
+				name: 'Fox',
+				elo: '1400+',
+				subtitle: 'The Cunning Tacticians',
+				desc: 'These keen strategists dominate the ladder by thriving on sharp wit over brute force. The hunt presses close from all sides, and a single moment of hesitation can prove fatal. They prevail by measuring every step with care and exploiting weakness with signature flair.'
+			},
+			'rabbit': {
+				name: 'Rabbit',
+				elo: '1300+',
+				subtitle: 'The Agile Contenders',
+				desc: 'These nimble wanderers gracefully weave through the crowded paths of the rankings. Routine strategies falter here, threatening to trap anyone who cannot adapt to sudden chaos. They leap ahead where others see only barriers, turning dead ends into daring escapes.'
+			},
+			'mouse': {
+				name: 'Mouse',
+				elo: '1200+',
+				subtitle: 'The Steady Foragers',
+				desc: 'These resilient souls rise above the casual fray to mark a milestone of mastery. The wild now demands pure stamina, where early momentum easily fades into exhaustion. They hold their ground through quiet consistency, proving that patience outlasts blind luck.'
+			},
+			'squirrel': {
+				name: 'Squirrel',
+				elo: '< 1200',
+				subtitle: 'The Hapless Stragglers',
+				desc: 'These frantic collectors dwell in the tangled undergrowth of the ranking system. Clumsy errors and brutal defeats often force them to fall back while fiercer beasts surge ahead. Yet, they bravely endure by turning every painful lesson into a seed for next season’s harvest.'
+			},
+			'stag': {
+				name: 'Stag',
+				elo: '1600+',
+				subtitle: 'The Legend',
+				desc: 'Has anyone truly seen this mythical beast, or is it only an echo of the wild? What happens to the predator when the woods turn hollow and every path leads back to a mirror of its own perfection? With nothing left to be claimed, is the true crown the silence that follows the chase?'
+			},
+			'frog': {
+				name: 'Frog',
+				elo: 'Beyond Elo',
+				subtitle: 'The Homeland Heralds',
+				desc: 'These dedicated settlers represent the social core of the league. Valued not for feats but for fidelity, they give fellow denizens a clearing to take root. New homelands emerge around these anchors, while shifting allegiances constantly redraw the seasonal map.'
+			},
+			'bear': {
+				name: 'Bear',
+				elo: CONFIG.champMatch ? CONFIG.champMatch.champion : '',
+				subtitle: CONFIG.champMatch ? `Season ${CONFIG.champMatch.season} Champion` : '',
+				final: CONFIG.champMatch ? `An epic <a href="${CONFIG.champMatch.match_link}" target="_blank" class="cl">final battle</a> pitted the top four titans of the league against each other. On ${CONFIG.champMatch.date}, <strong>${CONFIG.champMatch.champion}</strong> secured the seasonal crown by shutting out the ambitions of <strong>${CONFIG.champMatch.player2}</strong>, <strong>${CONFIG.champMatch.player3}</strong> and <strong>${CONFIG.champMatch.player4}</strong>. Surely, the woodland floor shook from the sheer force of their clash.` : '',
+				crown: '../assets/images/crown.webp'
+			}
+		};
+	</script>
+	
+    <script src="../static/script.js"></script>
+    
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+    window.NETWORK_DATES = ["2026-01-18", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-24", "2026-01-25", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-01-31", "2026-02-01", "2026-02-02", "2026-02-03", "2026-02-06", "2026-02-07", "2026-02-08", "2026-02-11", "2026-02-13", "2026-02-14", "2026-02-20", "2026-02-22", "2026-02-23", "2026-02-28", "2026-03-01", "2026-03-03", "2026-03-05", "2026-03-07", "2026-03-11", "2026-03-14", "2026-03-20", "2026-03-21", "2026-03-23", "2026-04-01", "2026-05-31", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-06", "2026-06-07", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-13", "2026-06-14", "2026-06-16", "2026-06-17", "2026-06-19", "2026-06-20", "2026-06-21", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-27", "2026-06-30", "2026-07-05", "2026-07-07", "2026-07-12", "2026-07-14", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-26", "2026-07-28", "2026-07-30", "2026-08-02", "2026-08-04", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-15", "2026-08-16", "2026-08-18", "2026-08-20", "2026-08-22", "2026-08-23", "2026-08-25", "2026-08-29", "2026-08-30", "2026-09-01", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-16", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-26", "2026-09-27", "2026-10-01", "2026-10-03", "2026-10-05", "2026-10-07", "2026-10-08", "2026-10-10", "2026-10-11", "2026-10-12", "2026-10-13", "2026-10-15", "2026-10-17", "2026-10-18", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-24", "2026-10-25", "2026-10-26", "2026-10-27", "2026-10-29", "2026-10-30", "2026-10-31", "2026-11-01", "2026-11-02", "2026-11-03", "2026-11-06", "2026-11-08", "2026-11-11", "2026-11-14", "2026-11-15", "2026-11-16", "2026-11-17", "2026-11-19", "2026-11-21", "2026-11-22", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-28"];
+    window.NETWORK_SNAPSHOTS = {"2026-01-18": {}, "2026-01-19": {}, "2026-01-20": {}, "2026-01-21": {}, "2026-01-22": {}, "2026-01-23": {}, "2026-01-24": {}, "2026-01-25": {}, "2026-01-26": {}, "2026-01-27": {}, "2026-01-28": {}, "2026-01-29": {}, "2026-01-30": {}, "2026-01-31": {}, "2026-02-01": {}, "2026-02-02": {}, "2026-02-03": {}, "2026-02-06": {}, "2026-02-07": {}, "2026-02-08": {}, "2026-02-11": {}, "2026-02-13": {}, "2026-02-14": {}, "2026-02-20": {}, "2026-02-22": {}, "2026-02-23": {}, "2026-02-28": {}, "2026-03-01": {}, "2026-03-03": {}, "2026-03-05": {}, "2026-03-07": {}, "2026-03-11": {}, "2026-03-14": {}, "2026-03-20": {}, "2026-03-21": {}, "2026-03-23": {}, "2026-04-01": {}, "2026-05-31": {}, "2026-06-02": {}, "2026-06-03": {}, "2026-06-04": {}, "2026-06-05": {}, "2026-06-06": {}, "2026-06-07": {}, "2026-06-08": {}, "2026-06-09": {}, "2026-06-10": {}, "2026-06-11": {}, "2026-06-12": {}, "2026-06-13": {}, "2026-06-14": {}, "2026-06-16": {}, "2026-06-17": {}, "2026-06-19": {}, "2026-06-20": {}, "2026-06-21": {}, "2026-06-22": {}, "2026-06-23": {}, "2026-06-24": {}, "2026-06-25": {"TORCH": [["Riverman(luigi)", 100, 2.2], ["Kvan_", 100, 2.2], ["Cosmic Cant", 100, 2.1], ["trippingrannys", 100, 1.1], ["Lylethebrick", 100, 1.0], ["uwtron", 100, 0.7], ["DarthPuniceus (MonteCristo24601)", 100, 0.5]]}, "2026-06-26": {"TORCH": [["Riverman(luigi)", 100, 2.1], ["Kvan_", 100, 2.1], ["Cosmic Cant", 100, 2.0], ["trippingrannys", 100, 1.1], ["Lylethebrick", 100, 1.0], ["uwtron", 100, 0.6], ["DarthPuniceus (MonteCristo24601)", 100, 0.5]]}, "2026-06-27": {"TORCH": [["Riverman(luigi)", 100, 2.0], ["Kvan_", 100, 2.0], ["Cosmic Cant", 100, 1.9], ["trippingrannys", 100, 1.0], ["Lylethebrick", 100, 0.9], ["uwtron", 100, 0.6], ["DarthPuniceus (MonteCristo24601)", 100, 0.5]]}, "2026-06-30": {"TORCH": [["Cosmic Cant", 100, 2.3], ["Riverman(luigi)", 100, 1.9], ["Kvan_", 100, 1.9], ["trippingrannys", 100, 0.9], ["Lylethebrick", 100, 0.9], ["uwtron", 100, 0.6], ["DarthPuniceus (MonteCristo24601)", 100, 0.5], ["lumpyprol", 100, 0.4]]}, "2026-07-05": {"TORCH": [["Riverman(luigi)", 100, 1.8], ["Kvan_", 100, 1.8], ["Cosmic Cant", 100, 1.7], ["trippingrannys", 100, 0.9], ["Lylethebrick", 100, 0.8], ["uwtron", 100, 0.6], ["DarthPuniceus (MonteCristo24601)", 100, 0.4]]}, "2026-07-07": {"TORCH": [["Chicken_X", 100, 2.8], ["Cosmic Cant", 100, 2.7], ["Riverman(luigi)", 100, 1.7], ["Kvan_", 100, 1.7], ["Lylethebrick", 100, 1.7], ["DarthPuniceus (MonteCristo24601)", 100, 1.3], ["trippingrannys", 100, 0.9], ["uwtron", 100, 0.5]]}, "2026-07-12": {"TORCH": [["Chicken_X", 100, 2.7], ["Cosmic Cant", 100, 2.6], ["Lylethebrick", 100, 1.6], ["DarthPuniceus (MonteCristo24601)", 100, 1.3], ["Riverman(luigi)", 100, 1.2], ["Kvan_", 100, 1.2], ["uwtron", 100, 0.5]]}, "2026-07-14": {"TORCH": [["Chicken_X", 100, 3.4], ["True American Patriot", 100, 3.4], ["Cosmic Cant", 100, 2.8], ["DarthPuniceus (MonteCristo24601)", 100, 1.8], ["Riverman(luigi)", 100, 1.1], ["BW", 100, 1.1], ["Lylethebrick", 100, 1.0], ["uwtron", 100, 0.5]]}, "2026-07-16": {"TORCH": [["Chicken_X", 100, 4.3], ["True American Patriot", 100, 3.2], ["DarthPuniceus (MonteCristo24601)", 100, 2.0], ["Cosmic Cant", 100, 2.0], ["Slaith", 100, 1.7], ["Lylethebrick", 100, 1.1], ["BW", 100, 1.0], ["uwtron", 100, 0.2]]}, "2026-07-17": {"TORCH": [["Chicken_X", 100, 5.0], ["True American Patriot", 100, 4.1], ["pwarren8590", 100, 3.3], ["Slaith", 100, 2.6], ["DarthPuniceus (MonteCristo24601)", 100, 1.9], ["Cosmic Cant", 100, 1.9], ["BW", 100, 1.4], ["Lylethebrick", 100, 1.1], ["uwtron", 100, 0.2]]}, "2026-07-20": {"TORCH": [["Chicken_X", 100, 4.8], ["True American Patriot", 100, 3.9], ["pwarren8590", 100, 3.1], ["Slaith", 100, 2.4], ["DarthPuniceus (MonteCristo24601)", 100, 1.8], ["Cosmic Cant", 100, 1.8], ["BW", 100, 1.3], ["Lylethebrick", 100, 1.0], ["uwtron", 100, 0.2]]}, "2026-07-21": {"TORCH": [["Chicken_X", 100, 4.5], ["True American Patriot", 100, 3.7], ["pwarren8590", 100, 3.0], ["Slaith", 100, 2.3], ["Cosmic Cant", 100, 1.8], ["DarthPuniceus (MonteCristo24601)", 100, 1.7], ["BW", 100, 1.2], ["Lylethebrick", 100, 1.0], ["uwtron", 100, 0.2]]}, "2026-07-22": {"TORCH": [["Chicken_X", 100, 3.7], ["True American Patriot", 100, 3.0], ["pwarren8590", 100, 2.8], ["Slaith", 100, 2.0], ["Cosmic Cant", 100, 1.5], ["BW", 100, 1.2], ["Lylethebrick", 100, 0.8], ["uwtron", 100, 0.2]]}, "2026-07-26": {"TORCH": [["Chicken_X", 100, 3.5], ["True American Patriot", 100, 2.8], ["pwarren8590", 100, 2.7], ["Slaith", 100, 1.9], ["Cosmic Cant", 100, 1.4], ["BW", 100, 1.0], ["Lylethebrick", 100, 0.7], ["uwtron", 100, 0.2]]}, "2026-07-28": {"TORCH": [["Chicken_X", 100, 3.3], ["True American Patriot", 100, 2.7], ["pwarren8590", 100, 2.6], ["Slaith", 100, 1.6], ["Cosmic Cant", 100, 1.3], ["BW", 100, 1.0], ["Lylethebrick", 100, 0.7]]}, "2026-07-30": {"TORCH": [["Chicken_X", 100, 3.1], ["pwarren8590", 100, 2.6], ["True American Patriot", 100, 2.6], ["Slaith", 100, 1.5], ["Cosmic Cant", 100, 1.2], ["BW", 100, 1.1], ["Lylethebrick", 100, 0.7], ["SNCuller", 100, 0.3]]}, "2026-08-02": {"TORCH": [["Chicken_X", 100, 3.0], ["pwarren8590", 100, 2.5], ["True American Patriot", 100, 2.4], ["Slaith", 100, 1.5], ["Cosmic Cant", 100, 1.2], ["BW", 100, 1.0], ["Lylethebrick", 100, 0.6], ["SNCuller", 100, 0.3]]}, "2026-08-04": {"TORCH": [["Chicken_X", 100, 2.8], ["pwarren8590", 100, 2.3], ["True American Patriot", 100, 2.3], ["Cosmic Cant", 100, 2.1], ["Lylethebrick", 100, 1.6], ["Slaith", 100, 1.4], ["BW", 100, 0.9], ["SNCuller", 100, 0.3]]}, "2026-08-06": {"TORCH": [["Chicken_X", 100, 2.7], ["Slaith", 100, 2.3], ["pwarren8590", 100, 2.2], ["True American Patriot", 100, 2.2], ["Cosmic Cant", 100, 2.0], ["BW", 100, 1.9], ["Lylethebrick", 100, 1.5], ["SNCuller", 100, 0.2]]}, "2026-08-07": {"TORCH": [["BW", 100, 2.7], ["Slaith", 100, 1.7], ["True American Patriot", 100, 1.6], ["pwarren8590", 100, 1.5], ["uwtron", 100, 1.4], ["Cosmic Cant", 100, 1.4], ["Lylethebrick", 100, 1.0], ["SNCuller", 100, 0.7]]}, "2026-08-08": {"TORCH": [["BW", 100, 1.7], ["uwtron", 100, 1.4], ["Slaith", 100, 1.1], ["Lylethebrick", 100, 1.0], ["Cosmic Cant", 100, 0.9], ["SNCuller", 100, 0.4]]}, "2026-08-09": {"TORCH": [["PokerFace126", 100, 2.9], ["BW", 100, 2.6], ["Slaith", 100, 1.7], ["Lylethebrick", 100, 1.4], ["uwtron", 100, 1.3], ["Cosmic Cant", 100, 0.8], ["trippingrannys", 100, 0.6], ["SNCuller", 100, 0.4]]}, "2026-08-10": {"TORCH": [["PokerFace126", 100, 2.7], ["BW", 100, 2.5], ["Slaith", 100, 1.5], ["Lylethebrick", 100, 1.3], ["uwtron", 100, 1.1], ["Cosmic Cant", 100, 0.8], ["trippingrannys", 100, 0.5], ["SNCuller", 100, 0.4]]}, "2026-08-11": {"TORCH": [["PokerFace126", 100, 2.6], ["BW", 100, 2.4], ["Slaith", 100, 1.5], ["Lylethebrick", 100, 1.3], ["uwtron", 100, 1.1], ["Cosmic Cant", 100, 0.8], ["trippingrannys", 100, 0.5], ["SNCuller", 100, 0.4]]}, "2026-08-12": {"TORCH": [["PokerFace126", 100, 2.5], ["BW", 100, 2.3], ["Slaith", 100, 1.4], ["Lylethebrick", 100, 1.2], ["uwtron", 100, 1.0], ["Cosmic Cant", 100, 0.7], ["trippingrannys", 100, 0.5], ["SNCuller", 100, 0.4]]}, "2026-08-13": {"TORCH": [["PokerFace126", 100, 2.4], ["BW", 100, 2.1], ["Slaith", 100, 1.3], ["Lylethebrick", 100, 1.1], ["uwtron", 100, 1.0], ["Cosmic Cant", 100, 0.7], ["trippingrannys", 100, 0.5], ["SNCuller", 100, 0.3]]}, "2026-08-15": {"TORCH": [["PokerFace126", 100, 2.2], ["BW", 100, 2.0], ["Slaith", 100, 1.2], ["Lylethebrick", 100, 1.1], ["uwtron", 100, 0.9], ["Cosmic Cant", 100, 0.7], ["trippingrannys", 100, 0.4], ["SNCuller", 100, 0.3]]}, "2026-08-16": {"TORCH": [["PokerFace126", 100, 3.4], ["Piechu", 100, 3.2], ["BW", 100, 3.2], ["uwtron", 100, 2.6], ["trippingrannys", 100, 1.4], ["Slaith", 100, 1.2], ["Lylethebrick", 100, 1.2], ["Cosmic Cant", 100, 0.6], ["SNCuller", 100, 0.3], ["Simber", 100, 0.2]]}, "2026-08-18": {"TORCH": [["PokerFace126", 100, 3.3], ["Piechu", 100, 3.0], ["BW", 100, 3.0], ["uwtron", 100, 2.4], ["trippingrannys", 100, 1.4], ["Slaith", 100, 1.2], ["Lylethebrick", 100, 1.1], ["Cosmic Cant", 100, 0.6], ["SNCuller", 100, 0.3], ["Simber", 100, 0.2], ["DarthPuniceus (MonteCristo24601)", 100, 0.1]]}, "2026-08-20": {"TORCH": [["PokerFace126", 100, 3.1], ["Piechu", 100, 2.9], ["BW", 100, 2.9], ["uwtron", 100, 2.3], ["trippingrannys", 100, 1.3], ["Slaith", 100, 1.2], ["Lylethebrick", 100, 1.1], ["Cosmic Cant", 100, 0.6], ["SNCuller", 100, 0.3], ["Simber", 100, 0.2], ["DarthPuniceus (MonteCristo24601)", 100, 0.1]]}, "2026-08-22": {"TORCH": [["Aedalus", 100, 6.0], ["Piechu", 100, 5.3], ["BW", 100, 4.0], ["PokerFace126", 100, 3.9], ["uwtron", 100, 1.9], ["Lylethebrick", 100, 1.5], ["trippingrannys", 100, 1.4], ["Slaith", 100, 1.0], ["Cosmic Cant", 100, 1.0], ["Simber", 100, 0.2], ["DarthPuniceus (MonteCristo24601)", 0, 0.0]]}, "2026-08-23": {"TORCH": [["Aedalus", 100, 7.7], ["NattyKash", 100, 5.8], ["PokerFace126", 100, 5.7], ["Piechu", 100, 5.5], ["BW", 100, 3.8], ["Lylethebrick", 100, 3.5], ["Eletto21", 100, 2.2], ["uwtron", 100, 2.1], ["trippingrannys", 100, 1.7], ["Cosmic Cant", 100, 1.1], ["Slaith", 100, 1.0], ["Simber", 100, 0.9], ["DarthPuniceus (MonteCristo24601)", 100, 0.1]]}, "2026-08-25": {"TORCH": [["Aedalus", 100, 7.3], ["NattyKash", 100, 6.3], ["PokerFace126", 100, 5.4], ["Piechu", 100, 5.3], ["Chicken_X", 100, 4.7], ["Lylethebrick", 100, 4.4], ["BW", 100, 3.6], ["uwtron", 100, 3.0], ["Eletto21", 100, 3.0], ["trippingrannys", 100, 1.6], ["Slaith", 100, 1.2], ["Cosmic Cant", 100, 1.2], ["Simber", 100, 0.9], ["DarthPuniceus (MonteCristo24601)", 100, 0.2]]}, "2026-08-29": {"TORCH": [["Piechu", 100, 7.0], ["Aedalus", 100, 6.5], ["NattyKash", 100, 5.9], ["BW", 100, 4.9], ["PokerFace126", 100, 4.7], ["Chicken_X", 100, 3.9], ["Lylethebrick", 100, 3.8], ["uwtron", 100, 2.9], ["Eletto21", 100, 2.8], ["DarthPuniceus (MonteCristo24601)", 100, 2.2], ["trippingrannys", 100, 1.5], ["Simber", 100, 0.9]]}, "2026-08-30": {"TORCH": [["Piechu", 100, 6.7], ["Aedalus", 100, 6.2], ["NattyKash", 100, 5.6], ["BW", 100, 4.7], ["PokerFace126", 100, 4.5], ["Chicken_X", 100, 3.7], ["Lylethebrick", 100, 3.6], ["uwtron", 100, 2.7], ["Eletto21", 100, 2.7], ["DarthPuniceus (MonteCristo24601)", 100, 2.1], ["trippingrannys", 100, 1.4], ["Simber", 100, 0.8]]}, "2026-09-01": {"TORCH": [["Piechu", 100, 6.3], ["Aedalus", 100, 5.9], ["NattyKash", 100, 5.4], ["BW", 100, 5.4], ["PokerFace126", 100, 5.3], ["Chicken_X", 100, 3.6], ["Lylethebrick", 100, 3.4], ["uwtron", 100, 2.6], ["Eletto21", 100, 2.6], ["DarthPuniceus (MonteCristo24601)", 100, 2.0], ["trippingrannys", 100, 1.4], ["Simber", 100, 0.8]]}, "2026-09-04": {"TORCH": [["Piechu", 100, 6.0], ["Aedalus", 100, 5.6], ["BW", 100, 5.2], ["NattyKash", 100, 5.1], ["PokerFace126", 100, 5.0], ["Chicken_X", 100, 3.4], ["Lylethebrick", 100, 3.2], ["uwtron", 100, 2.5], ["Eletto21", 100, 2.4], ["DarthPuniceus (MonteCristo24601)", 100, 1.9], ["trippingrannys", 100, 1.3], ["Simber", 100, 0.7]]}, "2026-09-05": {"TORCH": [["Piechu", 100, 5.6], ["Aedalus", 100, 5.3], ["BW", 100, 4.9], ["NattyKash", 100, 4.8], ["PokerFace126", 100, 4.8], ["Chicken_X", 100, 3.2], ["Lylethebrick", 100, 3.0], ["uwtron", 100, 2.4], ["Eletto21", 100, 2.3], ["DarthPuniceus (MonteCristo24601)", 100, 1.8], ["trippingrannys", 100, 1.2], ["Simber", 100, 0.7]]}, "2026-09-06": {"TORCH": [["Piechu", 100, 5.3], ["Aedalus", 100, 5.0], ["BW", 100, 4.7], ["PokerFace126", 100, 4.4], ["NattyKash", 100, 4.1], ["Chicken_X", 100, 3.1], ["Lylethebrick", 100, 2.8], ["uwtron", 100, 2.2], ["Eletto21", 100, 2.2], ["DarthPuniceus (MonteCristo24601)", 100, 1.7], ["trippingrannys", 100, 1.2]]}, "2026-09-07": {"TORCH": [["Aedalus", 100, 6.8], ["BW", 100, 6.4], ["Piechu", 100, 5.1], ["PokerFace126", 100, 4.2], ["NattyKash", 100, 3.9], ["trippingrannys", 100, 3.1], ["Chicken_X", 100, 2.9], ["Lylethebrick", 100, 2.7], ["uwtron", 100, 2.1], ["Eletto21", 100, 2.1], ["DarthPuniceus (MonteCristo24601)", 100, 1.6]]}, "2026-09-08": {"TORCH": [["BW", 100, 7.7], ["Aedalus", 100, 7.1], ["Meryn", 100, 5.8], ["Piechu", 100, 5.1], ["NattyKash", 100, 4.3], ["PokerFace126", 100, 4.0], ["trippingrannys", 100, 3.7], ["Lylethebrick", 100, 3.5], ["Chicken_X", 100, 2.8], ["uwtron", 100, 2.7], ["Eletto21", 100, 2.1], ["DarthPuniceus (MonteCristo24601)", 100, 1.5]]}, "2026-09-09": {"TORCH": [["BW", 100, 7.3], ["Aedalus", 100, 6.8], ["Meryn", 100, 5.6], ["Piechu", 100, 4.9], ["NattyKash", 100, 4.1], ["PokerFace126", 100, 3.8], ["trippingrannys", 100, 3.5], ["Lylethebrick", 100, 3.4], ["uwtron", 100, 2.6], ["Chicken_X", 100, 2.6], ["Eletto21", 100, 2.0], ["DarthPuniceus (MonteCristo24601)", 100, 1.5]]}, "2026-09-10": {"TORCH": [["BW", 100, 7.0], ["Aedalus", 100, 6.4], ["Meryn", 100, 5.3], ["NattyKash", 100, 4.9], ["Piechu", 100, 4.6], ["PokerFace126", 100, 4.6], ["trippingrannys", 100, 3.3], ["Lylethebrick", 100, 3.2], ["Chicken_X", 100, 2.5], ["uwtron", 100, 2.4], ["Eletto21", 100, 1.9], ["DarthPuniceus (MonteCristo24601)", 100, 1.4]]}, "2026-09-12": {"TORCH": [["BW", 100, 8.6], ["Aedalus", 100, 6.4], ["Meryn", 100, 5.0], ["NattyKash", 100, 4.6], ["Piechu", 100, 4.4], ["uwtron", 100, 4.3], ["PokerFace126", 100, 4.3], ["Lylethebrick", 100, 3.3], ["trippingrannys", 100, 3.2], ["Cosmic Cant", 100, 2.7], ["Chicken_X", 100, 2.5], ["Eletto21", 100, 1.8], ["DarthPuniceus (MonteCristo24601)", 100, 1.3]]}, "2026-09-13": {"TORCH": [["BW", 100, 9.2], ["PokerFace126", 100, 6.1], ["NattyKash", 100, 6.0], ["Aedalus", 100, 6.0], ["Meryn", 100, 4.6], ["Piechu", 100, 4.2], ["uwtron", 100, 3.9], ["DarthPuniceus (MonteCristo24601)", 100, 3.3], ["trippingrannys", 100, 3.0], ["Chicken_X", 100, 2.9], ["Lylethebrick", 100, 2.6], ["Cosmic Cant", 100, 2.6]]}, "2026-09-14": {"TORCH": [["BW", 100, 8.8], ["PokerFace126", 100, 5.8], ["NattyKash", 100, 5.7], ["Aedalus", 100, 5.7], ["Meryn", 100, 4.4], ["Piechu", 100, 4.0], ["uwtron", 100, 3.7], ["DarthPuniceus (MonteCristo24601)", 100, 3.1], ["trippingrannys", 100, 2.9], ["Chicken_X", 100, 2.8], ["Lylethebrick", 100, 2.5], ["Cosmic Cant", 100, 2.4]]}, "2026-09-16": {"TORCH": [["BW", 100, 8.3], ["Aedalus", 100, 5.5], ["PokerFace126", 100, 5.5], ["NattyKash", 100, 5.4], ["Meryn", 100, 4.2], ["Piechu", 100, 3.8], ["uwtron", 100, 3.5], ["DarthPuniceus (MonteCristo24601)", 100, 3.0], ["trippingrannys", 100, 2.7], ["Chicken_X", 100, 2.6], ["Lylethebrick", 100, 2.4], ["Cosmic Cant", 100, 2.3]]}, "2026-09-19": {"TORCH": [["BW", 100, 7.9], ["PokerFace126", 100, 5.3], ["Aedalus", 100, 5.2], ["NattyKash", 100, 5.1], ["Meryn", 100, 4.0], ["Piechu", 100, 3.6], ["uwtron", 100, 3.4], ["DarthPuniceus (MonteCristo24601)", 100, 2.8], ["trippingrannys", 100, 2.6], ["Chicken_X", 100, 2.5], ["Lylethebrick", 100, 2.3], ["Cosmic Cant", 100, 2.2]]}, "2026-09-20": {"TORCH": [["BW", 100, 7.6], ["Aedalus", 100, 4.9], ["NattyKash", 100, 4.7], ["PokerFace126", 100, 4.6], ["Meryn", 100, 3.5], ["Chicken_X", 100, 3.3], ["Cosmic Cant", 100, 3.1], ["uwtron", 100, 3.0], ["trippingrannys", 100, 2.5], ["Lylethebrick", 100, 2.2], ["DarthPuniceus (MonteCristo24601)", 100, 2.1]]}, "2026-09-21": {"TORCH": [["BW", 100, 7.2], ["Aedalus", 100, 4.6], ["NattyKash", 100, 4.4], ["PokerFace126", 100, 4.4], ["Meryn", 100, 3.4], ["Chicken_X", 100, 3.1], ["Cosmic Cant", 100, 2.9], ["uwtron", 100, 2.8], ["trippingrannys", 100, 2.3], ["Lylethebrick", 100, 2.1], ["DarthPuniceus (MonteCristo24601)", 100, 2.0]]}, "2026-09-22": {"TORCH": [["BW", 100, 6.9], ["Aedalus", 100, 4.4], ["NattyKash", 100, 4.2], ["PokerFace126", 100, 4.2], ["Meryn", 100, 3.2], ["Chicken_X", 100, 2.9], ["Cosmic Cant", 100, 2.8], ["uwtron", 100, 2.7], ["trippingrannys", 100, 2.2], ["DarthPuniceus (MonteCristo24601)", 100, 1.9], ["Lylethebrick", 100, 1.9]]}, "2026-09-23": {"TORCH": [["BW", 100, 6.5], ["Aedalus", 100, 4.2], ["NattyKash", 100, 4.0], ["PokerFace126", 100, 4.0], ["Meryn", 100, 3.0], ["Chicken_X", 100, 2.7], ["uwtron", 100, 2.6], ["Cosmic Cant", 100, 2.6], ["trippingrannys", 100, 2.1], ["Lylethebrick", 100, 1.9], ["DarthPuniceus (MonteCristo24601)", 100, 1.8]]}, "2026-09-26": {"TORCH": [["BW", 100, 6.2], ["Aedalus", 100, 4.0], ["NattyKash", 100, 3.8], ["PokerFace126", 100, 3.8], ["Meryn", 100, 2.9], ["Chicken_X", 100, 2.6], ["uwtron", 100, 2.4], ["Cosmic Cant", 100, 2.4], ["trippingrannys", 100, 2.0], ["Lylethebrick", 100, 1.8], ["DarthPuniceus (MonteCristo24601)", 100, 1.7]]}, "2026-09-27": {"TORCH": [["BW", 100, 5.9], ["Aedalus", 100, 3.8], ["NattyKash", 100, 3.6], ["PokerFace126", 100, 3.6], ["Meryn", 100, 2.7], ["Chicken_X", 100, 2.4], ["uwtron", 100, 2.3], ["Cosmic Cant", 100, 2.3], ["trippingrannys", 100, 1.9], ["DarthPuniceus (MonteCristo24601)", 100, 1.7], ["Lylethebrick", 100, 1.7]]}, "2026-10-01": {"TORCH": [["BW", 100, 8.8], ["kaiser", 100, 7.1], ["DemaRogue", 100, 5.7], ["PokerFace126", 100, 5.5], ["NattyKash", 100, 4.0], ["Aedalus", 100, 3.5], ["uwtron", 100, 2.7], ["DarthPuniceus (MonteCristo24601)", 100, 2.4], ["Cosmic Cant", 100, 2.0], ["Chicken_X", 100, 1.9]]}, "2026-10-03": {"TORCH": [["BW", 100, 8.4], ["kaiser", 100, 6.7], ["DemaRogue", 100, 5.4], ["PokerFace126", 100, 5.3], ["NattyKash", 100, 3.8], ["Aedalus", 100, 3.3], ["uwtron", 100, 2.6], ["DarthPuniceus (MonteCristo24601)", 100, 2.3], ["Chicken_X", 100, 1.9], ["Cosmic Cant", 100, 1.9]]}, "2026-10-05": {"TORCH": [["BW", 100, 7.3], ["kaiser", 100, 4.5], ["DemaRogue", 100, 4.3], ["PokerFace126", 100, 4.2], ["abbreviatedman (he/him)", 100, 3.9], ["Aedalus", 100, 3.5], ["Cosmic Cant", 100, 2.1], ["Chicken_X", 100, 1.2], ["talleyrand19", 100, 1.1]]}, "2026-10-07": {"TORCH": [["MentalMendel", 100, 14.6], ["BW", 100, 12.9], ["kaiser", 100, 8.2], ["Zaandaa", 100, 5.8], ["abbreviatedman (he/him)", 100, 5.6], ["DemaRogue", 100, 5.1], ["Aedalus", 100, 5.0], ["PokerFace126", 100, 4.3], ["Cosmic Cant", 100, 2.5], ["talleyrand19", 100, 1.8], ["Chicken_X", 100, 1.7]]}, "2026-10-08": {"TORCH": [["MentalMendel", 100, 13.9], ["BW", 100, 13.3], ["kaiser", 100, 7.8], ["Zaandaa", 100, 5.5], ["abbreviatedman (he/him)", 100, 5.3], ["DemaRogue", 100, 4.9], ["Aedalus", 100, 4.7], ["PokerFace126", 100, 4.1], ["Chicken_X", 100, 2.6], ["Cosmic Cant", 100, 2.4], ["talleyrand19", 100, 1.7]]}, "2026-10-10": {"TORCH": [["MentalMendel", 100, 14.2], ["BW", 100, 12.6], ["kaiser", 100, 7.4], ["DemaRogue", 100, 5.6], ["Zaandaa", 100, 5.2], ["abbreviatedman (he/him)", 100, 5.0], ["Aedalus", 100, 4.5], ["PokerFace126", 100, 3.9], ["Chicken_X", 100, 2.5], ["Cosmic Cant", 100, 2.3], ["talleyrand19", 100, 1.6]]}, "2026-10-11": {"TORCH": [["MentalMendel", 100, 11.9], ["BW", 100, 10.4], ["kaiser", 100, 5.9], ["DemaRogue", 100, 5.1], ["abbreviatedman (he/him)", 100, 4.8], ["Aedalus", 100, 4.8], ["PokerFace126", 100, 3.7], ["Chicken_X", 100, 2.3], ["Cosmic Cant", 100, 2.2], ["talleyrand19", 100, 1.5], ["Cookies", 100, 1.0]]}, "2026-10-12": {"TORCH": [["MentalMendel", 100, 11.3], ["BW", 100, 9.8], ["kaiser", 100, 5.6], ["DemaRogue", 100, 4.9], ["abbreviatedman (he/him)", 100, 4.5], ["Aedalus", 100, 4.5], ["PokerFace126", 100, 3.5], ["Chicken_X", 100, 2.2], ["Cosmic Cant", 100, 2.1], ["talleyrand19", 100, 1.5], ["Cookies", 100, 0.9]]}, "2026-10-13": {"TORCH": [["MentalMendel", 100, 10.8], ["BW", 100, 9.4], ["kaiser", 100, 5.4], ["DemaRogue", 100, 4.6], ["abbreviatedman (he/him)", 100, 4.3], ["Aedalus", 100, 4.3], ["PokerFace126", 100, 3.3], ["Chicken_X", 100, 2.1], ["Cosmic Cant", 100, 1.9], ["talleyrand19", 100, 1.4], ["Cookies", 100, 0.9]]}, "2026-10-15": {"TORCH": [["MentalMendel", 100, 9.8], ["BW", 100, 8.5], ["kaiser", 100, 5.1], ["DemaRogue", 100, 4.4], ["abbreviatedman (he/him)", 100, 3.6], ["Aedalus", 100, 3.5], ["PokerFace126", 100, 3.2], ["Chicken_X", 100, 2.0], ["talleyrand19", 100, 1.3], ["Cookies", 100, 0.9]]}, "2026-10-17": {"HAMMER": [["MrDrouf", 75, 5.5], ["BW", 41, 4.5], ["Eletto21", 88, 3.0], ["Chicken_X", 87, 2.6], ["Nadav253", 100, 2.2], ["pooge", 60, 1.3], ["Gregoola", 100, 0.9], ["SNCuller", 100, 0.8]], "TORCH": [["MentalMendel", 60, 6.8], ["DemaRogue", 74, 5.6], ["kaiser", 74, 5.5], ["Aedalus", 91, 4.8], ["abbreviatedman (he/him)", 89, 3.2], ["PokerFace126", 80, 2.7], ["Slaith", 100, 1.6], ["talleyrand19", 100, 1.3], ["Cookies", 100, 0.8]]}, "2026-10-18": {"HAMMER": [["BW", 48, 5.8], ["MrDrouf", 75, 5.3], ["Eletto21", 91, 3.9], ["Chicken_X", 87, 2.5], ["Nadav253", 100, 2.1], ["Schnaga", 62, 1.6], ["pooge", 60, 1.3], ["RabbitWarlord", 100, 1.0], ["SNCuller", 100, 0.8], ["Gregoola", 100, 0.8]], "TORCH": [["MentalMendel", 59, 6.5], ["kaiser", 74, 5.3], ["DemaRogue", 69, 5.3], ["Aedalus", 88, 4.6], ["abbreviatedman (he/him)", 89, 3.1], ["PokerFace126", 77, 2.5], ["Slaith", 100, 1.5], ["talleyrand19", 100, 1.2], ["Cookies", 100, 0.8]]}, "2026-10-19": {"HAMMER": [["BW", 61, 11.0], ["MrDrouf", 77, 9.0], ["jermcurry", 70, 5.2], ["Eletto21", 91, 3.8], ["Schnaga", 76, 2.9], ["NattyKash", 61, 2.7], ["Chicken_X", 88, 2.5], ["Gregoola", 100, 2.0], ["Nadav253", 100, 2.0], ["RabbitWarlord", 100, 1.8], ["pooge", 60, 1.2], ["SNCuller", 100, 0.7]], "TORCH": [["MentalMendel", 48, 6.2], ["kaiser", 67, 5.0], ["DemaRogue", 64, 5.0], ["Aedalus", 74, 4.4], ["abbreviatedman (he/him)", 86, 2.9], ["PokerFace126", 55, 2.4], ["Slaith", 100, 1.4], ["talleyrand19", 100, 1.1], ["Cookies", 100, 0.7]]}, "2026-10-20": {"HAMMER": [["BW", 61, 10.4], ["MrDrouf", 77, 8.5], ["jermcurry", 70, 4.9], ["Eletto21", 91, 3.6], ["Schnaga", 76, 2.8], ["NattyKash", 62, 2.6], ["Chicken_X", 88, 2.4], ["Gregoola", 100, 1.9], ["Nadav253", 100, 1.9], ["RabbitWarlord", 100, 1.7], ["pooge", 60, 1.1], ["SNCuller", 100, 0.7]], "TORCH": [["MentalMendel", 48, 5.9], ["DemaRogue", 64, 4.8], ["kaiser", 67, 4.7], ["Aedalus", 74, 4.2], ["abbreviatedman (he/him)", 89, 2.8], ["PokerFace126", 55, 2.3], ["Slaith", 100, 1.3], ["talleyrand19", 100, 1.1], ["Cookies", 100, 0.7]]}, "2026-10-21": {"HAMMER": [["BW", 61, 9.9], ["MrDrouf", 77, 8.1], ["jermcurry", 70, 4.7], ["Eletto21", 91, 3.4], ["Schnaga", 76, 2.6], ["NattyKash", 62, 2.4], ["Chicken_X", 88, 2.3], ["Gregoola", 100, 1.8], ["Nadav253", 100, 1.8], ["RabbitWarlord", 100, 1.6], ["pooge", 60, 1.1], ["SNCuller", 100, 0.7]], "TORCH": [["MentalMendel", 48, 5.6], ["DemaRogue", 64, 4.6], ["kaiser", 67, 4.5], ["Aedalus", 74, 3.9], ["abbreviatedman (he/him)", 89, 2.6], ["PokerFace126", 55, 2.2], ["Slaith", 100, 1.3], ["talleyrand19", 100, 1.0], ["Cookies", 100, 0.7]]}, "2026-10-22": {"HAMMER": [["BW", 66, 11.6], ["MrDrouf", 81, 9.9], ["jermcurry", 77, 6.5], ["Schnaga", 86, 4.6], ["Eletto21", 91, 3.3], ["SNCuller", 100, 2.6], ["NattyKash", 62, 2.3], ["trippingrannys", 91, 2.3], ["Chicken_X", 62, 2.1], ["Gregoola", 100, 1.7], ["Nadav253", 100, 1.7], ["RabbitWarlord", 100, 1.6], ["pooge", 60, 1.0]], "TORCH": [["MentalMendel", 48, 5.3], ["kaiser", 67, 4.3], ["DemaRogue", 64, 4.3], ["Aedalus", 70, 3.7], ["abbreviatedman (he/him)", 89, 2.5], ["PokerFace126", 55, 2.1], ["Slaith", 100, 1.2], ["talleyrand19", 49, 1.0], ["Cookies", 100, 0.6]]}, "2026-10-24": {"HAMMER": [["BW", 66, 11.1], ["MrDrouf", 81, 9.4], ["jermcurry", 77, 6.1], ["Schnaga", 88, 5.4], ["Eletto21", 91, 3.1], ["Chicken_X", 71, 3.0], ["SNCuller", 100, 2.5], ["NattyKash", 62, 2.2], ["trippingrannys", 91, 2.2], ["Gregoola", 100, 1.6], ["Nadav253", 100, 1.6], ["RabbitWarlord", 100, 1.5], ["pooge", 60, 1.0]], "TORCH": [["MentalMendel", 48, 5.0], ["kaiser", 67, 4.1], ["DemaRogue", 64, 4.1], ["Aedalus", 70, 3.6], ["abbreviatedman (he/him)", 89, 2.4], ["PokerFace126", 55, 2.0], ["Slaith", 100, 1.2], ["talleyrand19", 49, 0.9], ["Cookies", 100, 0.6]]}, "2026-10-25": {"HAMMER": [["BW", 66, 10.5], ["MrDrouf", 81, 8.9], ["jermcurry", 77, 5.8], ["Schnaga", 88, 5.1], ["Eletto21", 91, 3.0], ["Chicken_X", 71, 2.9], ["SNCuller", 100, 2.4], ["NattyKash", 62, 2.1], ["trippingrannys", 91, 2.1], ["Gregoola", 100, 1.6], ["Nadav253", 100, 1.5], ["RabbitWarlord", 100, 1.4], ["pooge", 60, 0.9]], "TORCH": [["MentalMendel", 53, 5.8], ["kaiser", 67, 3.9], ["DemaRogue", 64, 3.9], ["Aedalus", 70, 3.4], ["PokerFace126", 65, 2.9], ["abbreviatedman (he/him)", 89, 2.3], ["Slaith", 100, 1.1], ["talleyrand19", 49, 0.9], ["Cookies", 100, 0.6]]}, "2026-10-26": {"HAMMER": [["BW", 65, 10.0], ["MrDrouf", 81, 8.4], ["jermcurry", 75, 5.5], ["Schnaga", 91, 4.8], ["Eletto21", 91, 2.8], ["Chicken_X", 69, 2.7], ["SNCuller", 100, 2.3], ["NattyKash", 62, 2.0], ["trippingrannys", 86, 1.9], ["Gregoola", 100, 1.5], ["Nadav253", 100, 1.5], ["RabbitWarlord", 100, 1.3], ["pooge", 60, 0.9]], "TORCH": [["MentalMendel", 53, 5.5], ["DemaRogue", 69, 4.7], ["kaiser", 68, 3.9], ["Aedalus", 72, 3.2], ["abbreviatedman (he/him)", 91, 2.9], ["PokerFace126", 67, 2.7], ["uwtron", 74, 2.0], ["Slaith", 100, 1.0], ["talleyrand19", 49, 0.8], ["Cookies", 100, 0.5]]}, "2026-10-27": {"HAMMER": [["BW", 61, 9.5], ["MrDrouf", 81, 8.0], ["jermcurry", 75, 5.3], ["Schnaga", 91, 4.6], ["Eletto21", 91, 2.7], ["Chicken_X", 69, 2.6], ["SNCuller", 100, 2.1], ["NattyKash", 62, 1.9], ["trippingrannys", 90, 1.8], ["Gregoola", 100, 1.4], ["Nadav253", 100, 1.4], ["RabbitWarlord", 100, 1.3], ["pooge", 60, 0.8]], "TORCH": [["MentalMendel", 48, 5.2], ["DemaRogue", 69, 4.5], ["kaiser", 68, 3.7], ["Aedalus", 72, 3.1], ["abbreviatedman (he/him)", 91, 2.7], ["PokerFace126", 67, 2.6], ["uwtron", 77, 1.9], ["Slaith", 100, 1.0], ["talleyrand19", 49, 0.8], ["Cookies", 100, 0.5]]}, "2026-10-29": {"HAMMER": [["BW", 60, 11.4], ["Schnaga", 82, 8.0], ["MrDrouf", 81, 7.6], ["jermcurry", 68, 7.0], ["Chicken_X", 76, 4.2], ["WyvernElement", 79, 2.9], ["Eletto21", 91, 2.5], ["True American Patriot", 57, 2.5], ["SNCuller", 100, 2.0], ["NattyKash", 58, 1.8], ["trippingrannys", 59, 1.7], ["Gregoola", 100, 1.3], ["Nadav253", 100, 1.3], ["RabbitWarlord", 100, 1.2], ["pooge", 60, 0.8]], "TORCH": [["MentalMendel", 54, 6.4], ["DemaRogue", 47, 4.3], ["kaiser", 69, 3.8], ["abbreviatedman (he/him)", 94, 3.6], ["Aedalus", 72, 3.2], ["Lobster (GMT-4)(Indiana)", 63, 3.0], ["uwtron", 78, 2.7], ["PokerFace126", 59, 2.7], ["DarthPuniceus (MonteCristo24601)", 67, 2.0], ["Slaith", 100, 1.8], ["Cosmic Cant", 70, 1.7], ["lumpyprol", 100, 1.6], ["talleyrand19", 28, 0.8], ["Cookies", 100, 0.5]]}, "2026-10-30": {"HAMMER": [["BW", 68, 14.8], ["jermcurry", 78, 10.7], ["Schnaga", 87, 10.6], ["MrDrouf", 86, 10.5], ["Chicken_X", 78, 4.5], ["MrKent (UTC+7)", 67, 3.9], ["WyvernElement", 84, 3.8], ["Eletto21", 92, 2.6], ["KeyserSoze", 66, 2.5], ["True American Patriot", 57, 2.4], ["SNCuller", 100, 1.9], ["trippingrannys", 59, 1.6], ["Nadav253", 100, 1.6], ["NattyKash", 55, 1.5], ["Gregoola", 100, 1.3], ["pooge", 69, 1.1], ["RabbitWarlord", 100, 1.1]], "TORCH": [["MentalMendel", 53, 6.0], ["DemaRogue", 46, 4.1], ["kaiser", 62, 3.6], ["abbreviatedman (he/him)", 94, 3.4], ["Aedalus", 64, 3.1], ["Lobster (GMT-4)(Indiana)", 59, 2.9], ["uwtron", 73, 2.5], ["PokerFace126", 59, 2.5], ["DarthPuniceus (MonteCristo24601)", 67, 1.9], ["Slaith", 100, 1.7], ["Cosmic Cant", 61, 1.6], ["lumpyprol", 100, 1.5], ["talleyrand19", 28, 0.7], ["Cookies", 37, 0.5]]}, "2026-10-31": {"HAMMER": [["BW", 66, 14.1], ["jermcurry", 77, 11.2], ["Schnaga", 86, 10.1], ["MrDrouf", 86, 9.9], ["Chicken_X", 78, 4.3], ["MrKent (UTC+7)", 64, 3.7], ["WyvernElement", 84, 3.6], ["Eletto21", 92, 2.5], ["NattyKash", 69, 2.4], ["True American Patriot", 57, 2.3], ["KeyserSoze", 66, 2.3], ["SNCuller", 100, 1.8], ["trippingrannys", 59, 1.5], ["Nadav253", 100, 1.5], ["Gregoola", 100, 1.2], ["pooge", 69, 1.1], ["RabbitWarlord", 100, 1.1]], "TORCH": [["MentalMendel", 55, 6.2], ["DemaRogue", 47, 4.1], ["kaiser", 64, 3.7], ["abbreviatedman (he/him)", 94, 3.2], ["Lobster (GMT-4)(Indiana)", 62, 3.0], ["Aedalus", 66, 2.9], ["scotchbonnet", 67, 2.7], ["DarthPuniceus (MonteCristo24601)", 74, 2.6], ["uwtron", 73, 2.4], ["PokerFace126", 59, 2.4], ["Cosmic Cant", 71, 2.4], ["Slaith", 100, 1.6], ["lumpyprol", 100, 1.4], ["talleyrand19", 28, 0.7], ["Cookies", 37, 0.4]]}, "2026-11-01": {"HAMMER": [["BW", 69, 15.4], ["jermcurry", 80, 12.6], ["MrDrouf", 88, 11.4], ["Schnaga", 86, 9.6], ["Chicken_X", 79, 4.0], ["MrKent (UTC+7)", 65, 3.4], ["WyvernElement", 84, 3.4], ["Eletto21", 92, 2.4], ["NattyKash", 69, 2.3], ["KeyserSoze", 68, 2.2], ["True American Patriot", 57, 2.1], ["SNCuller", 100, 1.7], ["trippingrannys", 59, 1.5], ["Nadav253", 100, 1.4], ["Gregoola", 100, 1.2], ["pooge", 69, 1.0], ["RabbitWarlord", 100, 1.0]], "TORCH": [["MentalMendel", 55, 5.8], ["DemaRogue", 47, 3.8], ["kaiser", 64, 3.5], ["abbreviatedman (he/him)", 94, 3.1], ["Lobster (GMT-4)(Indiana)", 62, 2.9], ["Aedalus", 66, 2.8], ["scotchbonnet", 67, 2.6], ["DarthPuniceus (MonteCristo24601)", 74, 2.4], ["uwtron", 81, 2.3], ["PokerFace126", 59, 2.3], ["Cosmic Cant", 71, 2.3], ["Slaith", 100, 1.5], ["lumpyprol", 100, 1.4], ["talleyrand19", 28, 0.6], ["Cookies", 37, 0.4]]}, "2026-11-02": {"HAMMER": [["BW", 69, 14.6], ["jermcurry", 80, 12.0], ["MrDrouf", 88, 10.9], ["Schnaga", 87, 9.1], ["Chicken_X", 79, 3.8], ["MrKent (UTC+7)", 65, 3.3], ["WyvernElement", 87, 3.3], ["Eletto21", 92, 2.3], ["NattyKash", 69, 2.2], ["KeyserSoze", 68, 2.1], ["True American Patriot", 57, 2.0], ["SNCuller", 100, 1.7], ["trippingrannys", 59, 1.4], ["Nadav253", 100, 1.3], ["Gregoola", 100, 1.1], ["pooge", 81, 1.0], ["RabbitWarlord", 100, 1.0]], "TORCH": [["MentalMendel", 55, 5.6], ["DemaRogue", 47, 3.6], ["kaiser", 64, 3.3], ["Lobster (GMT-4)(Indiana)", 62, 2.7], ["abbreviatedman (he/him)", 100, 2.7], ["Aedalus", 67, 2.6], ["scotchbonnet", 69, 2.5], ["DarthPuniceus (MonteCristo24601)", 76, 2.2], ["uwtron", 81, 2.2], ["PokerFace126", 59, 2.2], ["Cosmic Cant", 71, 2.1], ["Slaith", 100, 1.5], ["lumpyprol", 100, 1.3], ["talleyrand19", 28, 0.6], ["Cookies", 37, 0.4]]}, "2026-11-03": {"HAMMER": [["BW", 69, 13.9], ["jermcurry", 76, 12.4], ["MrDrouf", 82, 11.3], ["Schnaga", 88, 8.6], ["Chicken_X", 79, 3.6], ["MrKent (UTC+7)", 65, 3.1], ["WyvernElement", 87, 3.1], ["NattyKash", 69, 2.1], ["Eletto21", 92, 2.1], ["KeyserSoze", 68, 2.0], ["True American Patriot", 57, 1.9], ["SNCuller", 100, 1.6], ["trippingrannys", 59, 1.3], ["Nadav253", 100, 1.3], ["Gregoola", 100, 1.0], ["pooge", 81, 0.9], ["RabbitWarlord", 100, 0.9]], "TORCH": [["MentalMendel", 55, 5.3], ["DemaRogue", 47, 3.4], ["kaiser", 64, 3.2], ["Lobster (GMT-4)(Indiana)", 62, 2.6], ["abbreviatedman (he/him)", 100, 2.6], ["Aedalus", 67, 2.5], ["scotchbonnet", 69, 2.3], ["DarthPuniceus (MonteCristo24601)", 76, 2.1], ["uwtron", 45, 2.1], ["PokerFace126", 59, 2.1], ["Cosmic Cant", 71, 2.0], ["Slaith", 100, 1.4], ["lumpyprol", 100, 1.2], ["talleyrand19", 28, 0.6], ["Cookies", 37, 0.4]]}, "2026-11-06": {"HAMMER": [["BW", 69, 13.2], ["jermcurry", 75, 11.8], ["MrDrouf", 82, 10.8], ["Schnaga", 88, 8.2], ["Chicken_X", 79, 3.4], ["MrKent (UTC+7)", 65, 3.0], ["WyvernElement", 83, 2.9], ["NattyKash", 55, 2.0], ["Eletto21", 92, 2.0], ["KeyserSoze", 68, 1.9], ["True American Patriot", 57, 1.8], ["SNCuller", 100, 1.5], ["trippingrannys", 59, 1.3], ["Nadav253", 100, 1.2], ["Gregoola", 100, 1.0], ["pooge", 81, 0.9], ["RabbitWarlord", 100, 0.9]], "TORCH": [["MentalMendel", 56, 5.1], ["DemaRogue", 47, 3.2], ["kaiser", 64, 3.0], ["scotchbonnet", 72, 2.6], ["Lobster (GMT-4)(Indiana)", 62, 2.5], ["abbreviatedman (he/him)", 100, 2.5], ["Aedalus", 67, 2.4], ["DarthPuniceus (MonteCristo24601)", 76, 2.0], ["uwtron", 45, 2.0], ["PokerFace126", 59, 2.0], ["Cosmic Cant", 71, 1.9], ["lumpyprol", 100, 1.6], ["Slaith", 100, 1.3], ["Lylethebrick", 50, 1.1], ["talleyrand19", 32, 0.7], ["Cookies", 37, 0.4]]}, "2026-11-08": {"HAMMER": [["jermcurry", 80, 13.2], ["BW", 69, 12.0], ["MrDrouf", 82, 10.2], ["Schnaga", 88, 7.8], ["Eletto21", 96, 3.9], ["True American Patriot", 74, 3.7], ["Chicken_X", 79, 3.2], ["MrKent (UTC+7)", 71, 2.8], ["WyvernElement", 83, 2.8], ["KeyserSoze", 70, 1.8], ["NattyKash", 48, 1.5], ["SNCuller", 100, 1.4], ["trippingrannys", 63, 1.2], ["Nadav253", 100, 1.1], ["Gregoola", 100, 0.9], ["pooge", 100, 0.7]], "TORCH": [["MentalMendel", 55, 4.6], ["DemaRogue", 43, 2.6], ["scotchbonnet", 72, 2.5], ["Lobster (GMT-4)(Indiana)", 62, 2.3], ["kaiser", 60, 2.3], ["abbreviatedman (he/him)", 100, 2.2], ["DarthPuniceus (MonteCristo24601)", 76, 1.9], ["uwtron", 45, 1.9], ["PokerFace126", 57, 1.7], ["Cosmic Cant", 68, 1.6], ["lumpyprol", 100, 1.5], ["Slaith", 100, 1.3], ["Lylethebrick", 50, 1.0], ["talleyrand19", 32, 0.7], ["Cookies", 0, 0.0]]}, "2026-11-11": {"HAMMER": [["jermcurry", 80, 12.4], ["BW", 72, 11.4], ["MrDrouf", 83, 9.4], ["Schnaga", 89, 7.0], ["Eletto21", 96, 3.7], ["True American Patriot", 81, 3.6], ["Chicken_X", 82, 3.1], ["MrKent (UTC+7)", 49, 2.7], ["WyvernElement", 83, 2.7], ["KeyserSoze", 70, 1.7], ["SNCuller", 100, 1.4], ["NattyKash", 52, 1.4], ["trippingrannys", 59, 1.1], ["Nadav253", 100, 1.1], ["pooge", 100, 0.7]], "TORCH": [["MentalMendel", 48, 4.2], ["Aedalus", 77, 3.4], ["lumpyprol", 100, 3.1], ["uwtron", 56, 2.8], ["DemaRogue", 42, 2.3], ["PokerFace126", 49, 2.2], ["scotchbonnet", 68, 1.9], ["Cosmic Cant", 68, 1.6], ["DarthPuniceus (MonteCristo24601)", 69, 1.3], ["Lylethebrick", 50, 1.0], ["Slaith", 100, 0.9], ["talleyrand19", 22, 0.4], ["Cookies", 37, 0.3]]}, "2026-11-14": {"HAMMER": [["jermcurry", 81, 11.8], ["BW", 72, 10.8], ["MrDrouf", 78, 9.9], ["Schnaga", 89, 6.6], ["Eletto21", 96, 3.5], ["True American Patriot", 81, 3.4], ["Chicken_X", 63, 2.9], ["MrKent (UTC+7)", 51, 2.5], ["WyvernElement", 88, 2.5], ["pooge", 63, 1.7], ["KeyserSoze", 70, 1.6], ["SNCuller", 100, 1.3], ["NattyKash", 52, 1.3], ["trippingrannys", 59, 1.1], ["Nadav253", 100, 1.0]], "TORCH": [["MentalMendel", 47, 3.8], ["Aedalus", 76, 3.1], ["lumpyprol", 100, 2.6], ["uwtron", 54, 2.5], ["DemaRogue", 42, 2.2], ["PokerFace126", 49, 2.1], ["scotchbonnet", 31, 1.3], ["DarthPuniceus (MonteCristo24601)", 69, 1.2], ["Slaith", 100, 0.9], ["Lylethebrick", 32, 0.9], ["talleyrand19", 22, 0.4], ["Cookies", 37, 0.3]]}, "2026-11-15": {"HAMMER": [["BW", 75, 11.8], ["jermcurry", 81, 11.2], ["MrDrouf", 81, 11.2], ["Schnaga", 88, 5.8], ["Eletto21", 97, 5.4], ["True American Patriot", 83, 3.7], ["SNCuller", 100, 2.2], ["Chicken_X", 54, 1.9], ["MrKent (UTC+7)", 41, 1.7], ["pooge", 63, 1.6], ["NattyKash", 52, 1.3], ["trippingrannys", 59, 1.0], ["Nadav253", 100, 1.0]], "TORCH": [["MentalMendel", 48, 3.6], ["Aedalus", 76, 2.9], ["uwtron", 56, 2.4], ["lumpyprol", 100, 2.4], ["DemaRogue", 42, 2.1], ["PokerFace126", 49, 2.0], ["scotchbonnet", 31, 1.2], ["DarthPuniceus (MonteCristo24601)", 69, 1.1], ["Lylethebrick", 33, 0.9], ["Slaith", 100, 0.8], ["talleyrand19", 24, 0.3], ["Cookies", 100, 0.3]]}, "2026-11-16": {"HAMMER": [["BW", 75, 11.2], ["MrDrouf", 81, 10.7], ["jermcurry", 81, 10.6], ["Schnaga", 88, 5.5], ["Eletto21", 97, 5.1], ["True American Patriot", 91, 3.5], ["SNCuller", 100, 2.1], ["Chicken_X", 54, 1.8], ["MrKent (UTC+7)", 41, 1.6], ["pooge", 63, 1.5], ["NattyKash", 55, 1.2], ["trippingrannys", 59, 1.0], ["Nadav253", 100, 0.9]], "TORCH": [["Aedalus", 76, 2.8], ["MentalMendel", 42, 2.7], ["uwtron", 56, 2.2], ["lumpyprol", 100, 2.0], ["DemaRogue", 38, 1.7], ["PokerFace126", 47, 1.7], ["Lylethebrick", 33, 0.8], ["scotchbonnet", 21, 0.7], ["talleyrand19", 24, 0.3], ["Cookies", 100, 0.3]]}, "2026-11-17": {"HAMMER": [["BW", 70, 10.6], ["jermcurry", 82, 10.1], ["MrDrouf", 81, 10.1], ["Schnaga", 88, 5.2], ["Eletto21", 97, 4.8], ["True American Patriot", 91, 3.3], ["SNCuller", 100, 2.0], ["Chicken_X", 54, 1.7], ["MrKent (UTC+7)", 41, 1.5], ["pooge", 63, 1.4], ["NattyKash", 58, 1.1], ["trippingrannys", 63, 0.9], ["Nadav253", 100, 0.9]], "TORCH": [["Aedalus", 78, 2.6], ["MentalMendel", 42, 2.5], ["uwtron", 56, 2.1], ["lumpyprol", 100, 1.9], ["DemaRogue", 39, 1.6], ["PokerFace126", 47, 1.6], ["scotchbonnet", 21, 0.7], ["Lylethebrick", 27, 0.6], ["Cookies", 100, 0.3], ["talleyrand19", 9, 0.2]]}, "2026-11-19": {"HAMMER": [["BW", 68, 11.1], ["jermcurry", 77, 10.6], ["MrDrouf", 81, 9.5], ["Schnaga", 88, 5.0], ["Eletto21", 97, 4.6], ["True American Patriot", 91, 3.2], ["SNCuller", 100, 1.9], ["Chicken_X", 54, 1.6], ["pooge", 63, 1.4], ["MrKent (UTC+7)", 41, 1.4], ["NattyKash", 55, 1.0], ["trippingrannys", 63, 0.9], ["Nadav253", 100, 0.8]], "TORCH": [["Aedalus", 78, 2.5], ["MentalMendel", 30, 2.3], ["uwtron", 56, 2.0], ["lumpyprol", 100, 1.8], ["PokerFace126", 49, 1.6], ["DemaRogue", 39, 1.5], ["scotchbonnet", 21, 0.6], ["Lylethebrick", 27, 0.6], ["Cookies", 100, 0.3], ["talleyrand19", 9, 0.2]]}, "2026-11-21": {"HAMMER": [["BW", 73, 11.8], ["jermcurry", 79, 11.2], ["MrDrouf", 81, 9.1], ["Eletto21", 97, 6.2], ["Schnaga", 100, 4.7], ["True American Patriot", 91, 3.0], ["SNCuller", 100, 1.8], ["Chicken_X", 54, 1.6], ["pooge", 53, 1.1], ["NattyKash", 55, 0.9], ["Nadav253", 80, 0.6]], "TORCH": [["MentalMendel", 37, 2.6], ["Aedalus", 85, 2.3], ["PokerFace126", 74, 2.1], ["MrKent (UTC+7)", 59, 1.9], ["lumpyprol", 100, 1.8], ["uwtron", 49, 1.5], ["scotchbonnet", 24, 0.6], ["Lylethebrick", 27, 0.6], ["talleyrand19", 13, 0.2], ["Cookies", 100, 0.2]]}, "2026-11-22": {"HAMMER": [["BW", 69, 10.9], ["jermcurry", 78, 10.0], ["MrDrouf", 81, 8.6], ["Eletto21", 97, 5.9], ["Schnaga", 85, 4.5], ["True American Patriot", 91, 2.9], ["SNCuller", 100, 1.7], ["Chicken_X", 54, 1.5], ["pooge", 53, 1.0], ["Nadav253", 35, 0.6]], "TORCH": [["MentalMendel", 43, 3.2], ["MrKent (UTC+7)", 66, 2.4], ["Aedalus", 86, 2.3], ["PokerFace126", 82, 2.1], ["Zaandaa", 67, 1.8], ["uwtron", 41, 1.7], ["lumpyprol", 100, 1.7], ["abbreviatedman (he/him)", 60, 1.1], ["scotchbonnet", 28, 0.8], ["Cookies", 100, 0.8], ["Lylethebrick", 36, 0.5], ["talleyrand19", 22, 0.3]]}, "2026-11-24": {"HAMMER": [["BW", 65, 12.4], ["jermcurry", 67, 11.5], ["MrDrouf", 78, 7.9], ["Eletto21", 95, 5.5], ["Schnaga", 85, 4.3], ["True American Patriot", 91, 2.7], ["SNCuller", 100, 1.6], ["Chicken_X", 56, 1.4], ["pooge", 45, 0.9]], "TORCH": [["uwtron", 72, 3.5], ["MentalMendel", 35, 3.2], ["MrKent (UTC+7)", 38, 2.5], ["Slaith", 100, 2.3], ["Aedalus", 84, 2.0], ["PokerFace126", 82, 2.0], ["Nadav253", 78, 2.0], ["lumpyprol", 100, 1.8], ["Zaandaa", 58, 1.2], ["abbreviatedman (he/him)", 60, 1.1], ["scotchbonnet", 28, 0.7], ["Lylethebrick", 36, 0.5], ["talleyrand19", 22, 0.3]]}, "2026-11-25": {"HAMMER": [["BW", 85, 18.8], ["jermcurry", 79, 13.6], ["MrDrouf", 88, 11.0], ["MentalMendel", 74, 8.6], ["Eletto21", 96, 6.3], ["euler's fool", 100, 6.3], ["Schnaga", 85, 4.0], ["True American Patriot", 91, 2.6], ["SNCuller", 100, 1.7], ["Chicken_X", 56, 1.3], ["pooge", 55, 1.2]], "TORCH": [["uwtron", 72, 3.3], ["Slaith", 91, 2.0], ["Nadav253", 78, 1.9], ["lumpyprol", 100, 1.7], ["Aedalus", 76, 1.7], ["MrKent (UTC+7)", 27, 1.7], ["Zaandaa", 42, 0.8], ["PokerFace126", 36, 0.8], ["abbreviatedman (he/him)", 41, 0.7], ["scotchbonnet", 20, 0.5], ["Lylethebrick", 36, 0.5], ["talleyrand19", 11, 0.2]]}, "2026-11-26": {"HAMMER": [["BW", 85, 17.8], ["jermcurry", 79, 12.9], ["MrDrouf", 88, 10.5], ["MentalMendel", 74, 8.1], ["euler's fool", 100, 6.0], ["Eletto21", 96, 5.9], ["Schnaga", 85, 3.8], ["True American Patriot", 91, 2.5], ["SNCuller", 100, 1.6], ["Chicken_X", 56, 1.3], ["pooge", 55, 1.1]], "TORCH": [["uwtron", 72, 3.2], ["Slaith", 91, 1.9], ["Nadav253", 78, 1.8], ["lumpyprol", 100, 1.6], ["MrKent (UTC+7)", 27, 1.6], ["Aedalus", 75, 1.5], ["PokerFace126", 36, 0.8], ["Zaandaa", 39, 0.7], ["abbreviatedman (he/him)", 41, 0.7], ["scotchbonnet", 20, 0.5], ["Lylethebrick", 36, 0.4], ["talleyrand19", 11, 0.1]]}, "2026-11-28": {"HAMMER": [["BW", 90, 18.9], ["jermcurry", 79, 12.3], ["MrDrouf", 90, 11.9], ["MentalMendel", 76, 7.7], ["euler's fool", 100, 5.7], ["Eletto21", 96, 5.6], ["Schnaga", 85, 3.7], ["SNCuller", 100, 3.6], ["True American Patriot", 91, 2.3], ["pooge", 55, 1.1], ["Chicken_X", 54, 1.1]], "TORCH": [["uwtron", 74, 3.0], ["Slaith", 91, 1.8], ["Nadav253", 78, 1.8], ["lumpyprol", 100, 1.5], ["Aedalus", 74, 1.3], ["MrKent (UTC+7)", 20, 1.0], ["PokerFace126", 36, 0.7], ["abbreviatedman (he/him)", 37, 0.5], ["Lylethebrick", 36, 0.4], ["scotchbonnet", 15, 0.3], ["talleyrand19", 11, 0.1]]}};
+    window.PLAYER_CONSTELLATIONS = {"date": "2026-11-28", "players": {"Tungsten": {"tribe": null, "games": 4, "partners": [["pwarren8590", 1], ["True American Patriot", 1], ["RabbitWarlord", 1], ["Aedalus", 1], ["trippingrannys", 1], ["WyvernElement", 1], ["Dekiru", 1], ["Slaith", 1], ["MentalMendel", 1], ["idyll", 1], ["Hurple", 1], ["BW", 1]]}, "North Abbot (he/him/his)": {"tribe": null, "games": 3, "partners": [["NattyKash", 1], ["BW", 1], ["RabbitWarlord", 1], ["MrKent (UTC+7)", 1], ["KeyserSoze", 1], ["WyvernElement", 1], ["MagicDream", 1], ["Aedalus", 1], ["Cookies", 1]]}, "jermcurry": {"tribe": "HAMMER", "games": 29, "partners": [["BW", 14], ["MrDrouf", 6], ["MrKent (UTC+7)", 5], ["pheobii", 4], ["Schkitz", 3], ["MentalMendel", 3], ["bendn", 3], ["Schnaga", 3], ["DemaRogue", 3], ["Thungon", 2], ["Eletto21", 2], ["uwtron", 2], ["NattyKash", 2], ["Lilac Teddy Bear", 2], ["MarcustheCat", 2], ["scotchbonnet", 2], ["PokerFace126", 2], ["Lylethebrick", 2], ["kaiser", 2]]}, "lazarus210": {"tribe": null, "games": 4, "partners": [["SNCuller", 1], ["xinoehp512", 1], ["BW", 1], ["Gregoola", 1], ["Simber", 1], ["RondamGemas", 1], ["jakattak14", 1], ["Kethem", 1], ["PokerFace126", 1], ["Hasan", 1], ["militech2078", 1], ["MrDrouf", 1]]}, "Zaandaa": {"tribe": null, "games": 13, "partners": [["BW", 7], ["MentalMendel", 4], ["kaiser", 4], ["scotchbonnet", 2], ["Aedalus", 2], ["Starhard_Fishrinse", 2], ["Schkitz", 1], ["MrKent (UTC+7)", 1], ["Purplefrowns", 1], ["Cookies", 1], ["calvinfunfun", 1], ["SSSS", 1], ["MagicDream", 1], ["SugieCube", 1], ["Malleable Frog", 1], ["trippingrannys", 1], ["MrDrouf", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["DemaRogue", 1], ["batmaster", 1]]}, "SNCuller": {"tribe": "HAMMER", "games": 17, "partners": [["MrDrouf", 4], ["BW", 2], ["SugieCube", 2], ["Gregoola", 2], ["fraaab", 2], ["Eletto21", 2], ["militech2078", 2], ["kaiser", 1], ["True American Patriot", 1], ["Cosmic Cant", 1], ["Sharkat", 1], ["Schnaga", 1], ["MarcustheCat", 1], ["Agent Narcos", 1], ["radiantchaos", 1], ["euler's fool", 1], ["Dr. Seal", 1], ["Dekiru", 1], ["ChefBoyardee", 1], ["uwtron", 1]]}, "Dekiru": {"tribe": null, "games": 6, "partners": [["talleyrand19", 1], ["uwtron", 1], ["True American Patriot", 1], ["SNCuller", 1], ["ChefBoyardee", 1], ["MrDrouf", 1], ["NattyKash", 1], ["trippingrannys", 1], ["Meryn", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["Chicken_X", 1], ["House Addict", 1], ["Tungsten", 1], ["Slaith", 1], ["MentalMendel", 1], ["Hurple", 1], ["stockbot", 1], ["Nadav253", 1]]}, "pwarren8590": {"tribe": null, "games": 8, "partners": [["Tungsten", 1], ["True American Patriot", 1], ["RabbitWarlord", 1], ["Slaith", 1], ["Chicken_X", 1], ["WillRevolt", 1], ["Darkwonderer", 1], ["BW", 1], ["plegbot", 1], ["euler's fool", 1], ["ChefBoyardee", 1], ["Nadav253", 1], ["SNCuller", 1], ["idyll", 1], ["fraaab", 1], ["talleyrand19", 1], ["uwtron", 1], ["xinoehp512", 1], ["aaron_dangerman", 1], ["trippingrannys", 1]]}, "Gregoola": {"tribe": null, "games": 14, "partners": [["SNCuller", 2], ["MrDrouf", 2], ["salo_solomon", 2], ["RabbitWarlord", 2], ["Silver", 2], ["True American Patriot", 1], ["Cosmic Cant", 1], ["Schnaga", 1], ["Catzador", 1], ["Sharkat", 1], ["Kernel_", 1], ["Dr. Seal", 1], ["Matthijs", 1], ["Agent Narcos", 1], ["fraaab", 1], ["jermcurry", 1], ["MarcustheCat", 1], ["nvt2508", 1], ["Rho Sternj\u00e4ger", 1], ["Aeliott", 1]]}, "Riverman(luigi)": {"tribe": null, "games": 9, "partners": [["uwtron", 3], ["DarthPuniceus (MonteCristo24601)", 2], ["Cosmic Cant", 2], ["trippingrannys", 2], ["Plasma", 1], ["MarcustheCat", 1], ["scotchbonnet", 1], ["bendn", 1], ["lumpyprol", 1], ["Purplefrowns", 1], ["IceeCream", 1], ["Lobster (GMT-4)(Indiana)", 1], ["abbreviatedman (he/him)", 1], ["Dark Owl", 1], ["SEironed", 1], ["mcauthor", 1], ["fajfar", 1], ["Jed", 1], ["bunniesandcandy", 1], ["xinoehp512", 1]]}, "Slaith": {"tribe": "TORCH", "games": 16, "partners": [["uwtron", 2], ["MentalMendel", 2], ["lumpyprol", 2], ["PokerFace126", 2], ["DarthPuniceus (MonteCristo24601)", 2], ["Nadav253", 1], ["SSSS", 1], ["nvt2508", 1], ["Plasma", 1], ["Requiem", 1], ["DemaRogue", 1], ["Malleable Frog", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Rish", 1], ["BW", 1], ["WyvernElement", 1], ["Darkwonderer", 1], ["countthemsheep", 1], ["pwarren8590", 1], ["Chicken_X", 1]]}, "talleyrand19": {"tribe": "TORCH", "games": 13, "partners": [["Simber", 2], ["Lylethebrick", 2], ["True American Patriot", 2], ["uwtron", 2], ["BW", 1], ["EnzotheBenzo", 1], ["Geetus", 1], ["trippingrannys", 1], ["stephkuriboh", 1], ["Chicken_X", 1], ["Requiem", 1], ["Purplefrowns", 1], ["MentalMendel", 1], ["abbreviatedman (he/him)", 1], ["Catzador", 1], ["Meryn", 1], ["WyvernElement", 1], ["Dekiru", 1], ["MrKent (UTC+7)", 1], ["stockbot", 1]]}, "magiczamboni": {"tribe": null, "games": 3, "partners": [["uwtron", 1], ["trippingrannys", 1], ["jonismiff", 1], ["Kvan_", 1], ["Lylethebrick", 1], ["Cosmic Cant", 1], ["clinicalindication", 1], ["bunniesandcandy", 1], ["BW", 1]]}, "NattyKash": {"tribe": null, "games": 15, "partners": [["Lylethebrick", 3], ["PokerFace126", 3], ["jermcurry", 2], ["kaiser", 2], ["DarthPuniceus (MonteCristo24601)", 2], ["DemaRogue", 2], ["Meryn", 2], ["abbreviatedman (he/him)", 2]]}, "DarthPuniceus (MonteCristo24601)": {"tribe": null, "games": 15, "partners": [["scotchbonnet", 2], ["Riverman(luigi)", 2], ["True American Patriot", 2], ["NattyKash", 2], ["Starhard_Fishrinse", 2], ["Slaith", 2], ["MentalMendel", 1], ["EnzotheBenzo", 1], ["jazmorow", 1], ["Plasma", 1], ["pheobii", 1], ["Lobster (GMT-4)(Indiana)", 1], ["kaiser", 1], ["PokerFace126", 1], ["abbreviatedman (he/him)", 1], ["Piechu", 1], ["BW", 1], ["Zaandaa", 1], ["DemaRogue", 1], ["Dekiru", 1]]}, "IceeCream": {"tribe": null, "games": 3, "partners": [["Riverman(luigi)", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Cosmic Cant", 1], ["talleyrand19", 1], ["kaiser", 1], ["mcauthor", 1], ["uwtron", 1], ["Piechu", 1], ["WyvernElement", 1]]}, "Kernel_": {"tribe": null, "games": 3, "partners": [["radiantchaos", 1], ["Eletto21", 1], ["Schnaga", 1], ["Dias", 1], ["Nadav253", 1], ["MrDrouf", 1], ["Gregoola", 1], ["Matthijs", 1], ["Agent Narcos", 1]]}, "benssoon": {"tribe": null, "games": 3, "partners": [["Simber", 1], ["Hasan", 1], ["punkstarman", 1], ["pooge", 1], ["Silver", 1], ["Eletto21", 1], ["militech2078", 1], ["Litch Queen of Hyena Necrocracy", 1], ["salo_solomon", 1]]}, "Dias": {"tribe": null, "games": 3, "partners": [["Nadav253", 2], ["nvt2508", 1], ["BlazeBoy", 1], ["Kernel_", 1], ["MrDrouf", 1], ["pooge", 1], ["H\u1ed3 H\u00e0 Nguy\u1ec5n", 1], ["jazmorow", 1]]}, "uwtron": {"tribe": "TORCH", "games": 23, "partners": [["Riverman(luigi)", 3], ["kaiser", 3], ["Slaith", 2], ["Nadav253", 2], ["bendn", 2], ["jermcurry", 2], ["MrDrouf", 2], ["DemaRogue", 2], ["abbreviatedman (he/him)", 2], ["BW", 2], ["WyvernElement", 2], ["Meryn", 2], ["trippingrannys", 2], ["talleyrand19", 2], ["Piechu", 2], ["Eletto21", 2], ["coyote", 2], ["xinoehp512", 2]]}, "pooge": {"tribe": "HAMMER", "games": 16, "partners": [["MrDrouf", 3], ["jazmorow", 2], ["scotchbonnet", 2], ["nvt2508", 2], ["euler's fool", 2], ["MrKent (UTC+7)", 2], ["Eletto21", 2], ["WillRevolt", 2]]}, "Jalapeno": {"tribe": null, "games": 3, "partners": [["WillRevolt", 1], ["BW", 1], ["RabbitWarlord", 1], ["Slaith", 1], ["KeyserSoze", 1], ["MrDrouf", 1], ["Quents", 1], ["Nadav253", 1], ["Moss", 1]]}, "MagicDream": {"tribe": null, "games": 4, "partners": [["Zaandaa", 1], ["BW", 1], ["SugieCube", 1], ["North Abbot (he/him/his)", 1], ["Aedalus", 1], ["Cookies", 1], ["kaiser", 1], ["calvinfunfun", 1], ["Itay Chang", 1], ["jermcurry", 1], ["Schkitz", 1], ["stephkuriboh", 1]]}, "nvt2508": {"tribe": null, "games": 7, "partners": [["pooge", 2], ["Dias", 1], ["Nadav253", 1], ["BlazeBoy", 1], ["Slaith", 1], ["Plasma", 1], ["Requiem", 1], ["euler's fool", 1], ["Matthijs", 1], ["MrKent (UTC+7)", 1], ["BW", 1], ["Lilac Teddy Bear", 1], ["NadtyLite", 1], ["Dr. Seal", 1], ["Starhard_Fishrinse", 1], ["abbreviatedman (he/him)", 1], ["DemaRogue", 1], ["Gregoola", 1], ["Rho Sternj\u00e4ger", 1], ["Aeliott", 1]]}, "Plasma": {"tribe": null, "games": 4, "partners": [["Schkitz", 2], ["Thungon", 1], ["Canyon", 1], ["Slaith", 1], ["nvt2508", 1], ["Requiem", 1], ["Riverman(luigi)", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["scotchbonnet", 1], ["abbreviatedman (he/him)", 1], ["PokerFace126", 1]]}, "radiantchaos": {"tribe": null, "games": 3, "partners": [["Kernel_", 1], ["Eletto21", 1], ["Schnaga", 1], ["SNCuller", 1], ["euler's fool", 1], ["Dr. Seal", 1], ["darkcat9000", 1], ["Nadav253", 1], ["Matthijs", 1]]}, "Schkitz": {"tribe": null, "games": 11, "partners": [["jermcurry", 3], ["PokerFace126", 3], ["Thungon", 2], ["MrKent (UTC+7)", 2], ["MentalMendel", 2], ["Plasma", 2], ["stephkuriboh", 2], ["Sai S D", 1], ["Happy^!", 1], ["BW", 1], ["Canyon", 1], ["Chicken_X", 1], ["kaiser", 1], ["Lylethebrick", 1], ["Zaandaa", 1], ["Purplefrowns", 1], ["XpertAcorn", 1], ["uwtron", 1], ["DemaRogue", 1], ["EnzotheBenzo", 1]]}, ".doe": {"tribe": null, "games": 5, "partners": [["uwtron", 1], ["aaron_dangerman", 1], ["Simber", 1], ["Silver", 1], ["Briony", 1], ["Eletto21", 1], ["fajfar", 1], ["clinicalindication", 1], ["Cookies", 1], ["bunniesandcandy", 1], ["scotchbonnet", 1], ["jonismiff", 1], ["talleyrand19", 1], ["lumpyprol", 1], ["coyote", 1]]}, "aaron_dangerman": {"tribe": null, "games": 5, "partners": [["uwtron", 1], [".doe", 1], ["Simber", 1], ["clinicalindication", 1], ["Jed", 1], ["sda1611", 1], ["talleyrand19", 1], ["True American Patriot", 1], ["Lylethebrick", 1], ["turmoilbyrd", 1], ["BW", 1], ["coyote", 1], ["pwarren8590", 1], ["trippingrannys", 1], ["Starhard_Fishrinse", 1]]}, "fajfar": {"tribe": null, "games": 3, "partners": [["Riverman(luigi)", 1], ["trippingrannys", 1], ["Jed", 1], [".doe", 1], ["clinicalindication", 1], ["Cookies", 1], ["xinoehp512", 1], ["Cosmic Cant", 1], ["sda1611", 1]]}, "lumpyprol": {"tribe": "TORCH", "games": 13, "partners": [["Cosmic Cant", 2], ["Lylethebrick", 2], ["Lobster (GMT-4)(Indiana)", 2], ["Slaith", 2], ["BW", 2], ["uwtron", 1], ["darkcat9000", 1], ["Aedalus", 1], ["Riverman(luigi)", 1], ["Purplefrowns", 1], ["Requiem", 1], ["EnzotheBenzo", 1], ["Rish", 1], ["MentalMendel", 1], ["Piechu", 1], ["WyvernElement", 1], ["PokerFace126", 1], ["mcauthor", 1], ["NattyKash", 1], ["batmaster", 1]]}, "Silver": {"tribe": null, "games": 5, "partners": [["Gregoola", 2], ["SNCuller", 1], ["Jed", 1], [".doe", 1], ["Briony", 1], ["Eletto21", 1], ["benssoon", 1], ["militech2078", 1], ["Litch Queen of Hyena Necrocracy", 1], ["Coola101", 1], ["Hurple", 1], ["Nadav253", 1], ["KingLuigiNL", 1], ["punkstarman", 1]]}, "jakattak14": {"tribe": null, "games": 6, "partners": [["scotchbonnet", 2], ["PokerFace126", 2], ["trippingrannys", 1], ["coyote", 1], ["pooge", 1], ["clinicalindication", 1], ["Slaith", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["Simber", 1], ["Litch Queen of Hyena Necrocracy", 1], ["Nadav253", 1], ["lazarus210", 1], ["Kethem", 1], ["SNCuller", 1], ["Davee_39", 1], ["punkstarman", 1]]}, "Darkwonderer": {"tribe": null, "games": 4, "partners": [["Slaith", 1], ["countthemsheep", 1], ["PokerFace126", 1], ["pooge", 1], ["euler's fool", 1], ["WillRevolt", 1], ["SNCuller", 1], ["MrKent (UTC+7)", 1], ["Moss", 1], ["pwarren8590", 1], ["BW", 1], ["plegbot", 1]]}, "clinicalindication": {"tribe": null, "games": 5, "partners": [["pooge", 1], ["jakattak14", 1], ["scotchbonnet", 1], ["aaron_dangerman", 1], ["Jed", 1], ["sda1611", 1], [".doe", 1], ["fajfar", 1], ["Cookies", 1], ["magiczamboni", 1], ["bunniesandcandy", 1], ["BW", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["lumpyprol", 1], ["Starhard_Fishrinse", 1]]}, "Simber": {"tribe": null, "games": 17, "partners": [["Requiem", 3], ["Lobster (GMT-4)(Indiana)", 3], ["WyvernElement", 2], ["KeyserSoze", 2], ["talleyrand19", 2], ["trippingrannys", 2], ["MentalMendel", 2], ["Starhard_Fishrinse", 2]]}, "pheobii": {"tribe": null, "games": 6, "partners": [["jermcurry", 4], ["BW", 2], ["Simber", 1], ["H\u1ed3 H\u00e0 Nguy\u1ec5n", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["True American Patriot", 1], ["Lobster (GMT-4)(Indiana)", 1], ["MrDrouf", 1], ["PokerFace126", 1], ["Extortionator (AUS)", 1], ["Schnaga", 1], ["DemaRogue", 1], ["scotchbonnet", 1], ["Lylethebrick", 1]]}, "Briony": {"tribe": null, "games": 4, "partners": [["Schnaga", 2], ["Coola101", 2], [".doe", 1], ["Silver", 1], ["Eletto21", 1], ["RondamGemas", 1], ["Slaith", 1], ["Davee_39", 1], ["PokerFace126", 1], ["KingLuigiNL", 1]]}, "bunniesandcandy": {"tribe": null, "games": 4, "partners": [["Gregoola", 1], ["uwtron", 1], ["coyote", 1], [".doe", 1], ["scotchbonnet", 1], ["jonismiff", 1], ["Riverman(luigi)", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["xinoehp512", 1], ["magiczamboni", 1], ["clinicalindication", 1], ["BW", 1]]}, "Chicken_X": {"tribe": "HAMMER", "games": 17, "partners": [["Lylethebrick", 4], ["BW", 3], ["True American Patriot", 2], ["WyvernElement", 2], ["KeyserSoze", 2], ["Eletto21", 2], ["Cosmic Cant", 2], ["Cookies", 2]]}, "Coola101": {"tribe": null, "games": 3, "partners": [["Briony", 2], ["RondamGemas", 1], ["Schnaga", 1], ["Silver", 1], ["Hurple", 1], ["Nadav253", 1], ["PokerFace126", 1], ["KingLuigiNL", 1]]}, "CUA": {"tribe": null, "games": 3, "partners": [["SNCuller", 1], ["pooge", 1], ["Eletto21", 1], ["Kethem", 1], ["militech2078", 1], ["RondamGemas", 1], ["Nadav253", 1], ["RabbitWarlord", 1], ["MrDrouf", 1]]}, "Eletto21": {"tribe": "HAMMER", "games": 19, "partners": [["BW", 4], ["euler's fool", 3], ["jermcurry", 2], ["MrDrouf", 2], ["fraaab", 2], ["Chicken_X", 2], ["MrKent (UTC+7)", 2], ["Nadav253", 2], ["pooge", 2], ["uwtron", 2], ["SNCuller", 2], ["RabbitWarlord", 2]]}, "Hasan": {"tribe": null, "games": 3, "partners": [["benssoon", 1], ["Simber", 1], ["punkstarman", 1], ["Slaith", 1], ["Kethem", 1], ["Hurple", 1], ["lazarus210", 1], ["militech2078", 1], ["MrDrouf", 1]]}, "Kethem": {"tribe": null, "games": 4, "partners": [["uwtron", 1], ["Eletto21", 1], ["Nadav253", 1], ["pooge", 1], ["CUA", 1], ["RondamGemas", 1], ["lazarus210", 1], ["jakattak14", 1], ["PokerFace126", 1], ["Slaith", 1], ["Hasan", 1], ["Hurple", 1]]}, "militech2078": {"tribe": null, "games": 6, "partners": [["SNCuller", 2], ["Slaith", 1], ["ChefBoyardee", 1], ["fraaab", 1], ["pooge", 1], ["Quents", 1], ["plegbot", 1], ["KeyserSoze", 1], ["stockbot", 1], ["CUA", 1], ["Eletto21", 1], ["benssoon", 1], ["Silver", 1], ["Litch Queen of Hyena Necrocracy", 1], ["lazarus210", 1], ["Hasan", 1], ["MrDrouf", 1]]}, "RondamGemas": {"tribe": null, "games": 3, "partners": [["Briony", 1], ["Coola101", 1], ["Schnaga", 1], ["pooge", 1], ["CUA", 1], ["Kethem", 1], ["lazarus210", 1], ["Gregoola", 1], ["Simber", 1]]}, "theSOFLY": {"tribe": null, "games": 2, "partners": [["Chicken_X", 1], ["Cookies", 1], ["sda1611", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["Kvan_", 1], ["jonismiff", 1]]}, "True American Patriot": {"tribe": "HAMMER", "games": 13, "partners": [["Cosmic Cant", 2], ["Chicken_X", 2], ["WyvernElement", 2], ["PokerFace126", 2], ["DarthPuniceus (MonteCristo24601)", 2], ["talleyrand19", 2], ["SNCuller", 1], ["Gregoola", 1], ["jermcurry", 1], ["Eletto21", 1], ["Thungon", 1], ["Schnaga", 1], ["Purplefrowns", 1], ["Rish", 1], ["pheobii", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Dekiru", 1], ["uwtron", 1], ["Tungsten", 1], ["pwarren8590", 1]]}, "xinoehp512": {"tribe": null, "games": 5, "partners": [["uwtron", 2], ["Slaith", 1], ["coyote", 1], ["lazarus210", 1], ["SNCuller", 1], ["BW", 1], ["fajfar", 1], ["Cosmic Cant", 1], ["sda1611", 1], ["Riverman(luigi)", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["bunniesandcandy", 1], ["pwarren8590", 1], ["talleyrand19", 1]]}, "Lobster (GMT-4)(Indiana)": {"tribe": null, "games": 11, "partners": [["Simber", 3], ["lumpyprol", 2], ["MentalMendel", 2], ["uwtron", 1], ["abbreviatedman (he/him)", 1], ["Thungon", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["pheobii", 1], ["True American Patriot", 1], ["Slaith", 1], ["Rish", 1], ["darkcat9000", 1], ["scotchbonnet", 1], ["BW", 1], ["Requiem", 1], ["MrKent (UTC+7)", 1], ["jermcurry", 1], ["Schnaga", 1], ["Lilac Teddy Bear", 1], ["Chicken_X", 1]]}, "Requiem": {"tribe": null, "games": 9, "partners": [["Simber", 3], ["Slaith", 1], ["nvt2508", 1], ["Plasma", 1], ["talleyrand19", 1], ["Chicken_X", 1], ["Purplefrowns", 1], ["lumpyprol", 1], ["Lylethebrick", 1], ["EnzotheBenzo", 1], ["Lobster (GMT-4)(Indiana)", 1], ["MrKent (UTC+7)", 1], ["calvinfunfun", 1], ["BW", 1], ["stephkuriboh", 1], ["Davee_39", 1], ["Starhard_Fishrinse", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["True American Patriot", 1], ["Extortionator (AUS)", 1]]}, "Schnaga": {"tribe": "HAMMER", "games": 16, "partners": [["BW", 5], ["MrDrouf", 4], ["DemaRogue", 4], ["jermcurry", 3], ["SugieCube", 2], ["Briony", 2], ["abbreviatedman (he/him)", 1], ["bendn", 1], ["Chicken_X", 1], ["True American Patriot", 1], ["WyvernElement", 1], ["SNCuller", 1], ["Gregoola", 1], ["Catzador", 1], ["Sharkat", 1], ["Kernel_", 1], ["radiantchaos", 1], ["Eletto21", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Lilac Teddy Bear", 1]]}, "MarcustheCat": {"tribe": null, "games": 7, "partners": [["BW", 3], ["darkcat9000", 2], ["MrDrouf", 2], ["jermcurry", 2], ["Riverman(luigi)", 1], ["uwtron", 1], ["bendn", 1], ["Eletto21", 1], ["fraaab", 1], ["SNCuller", 1], ["Agent Narcos", 1], ["Chicken_X", 1], ["NadtyLite", 1], ["Lilac Teddy Bear", 1], ["Gregoola", 1], ["salo_solomon", 1]]}, "MentalMendel": {"tribe": "HAMMER", "games": 32, "partners": [["BW", 14], ["kaiser", 7], ["MrDrouf", 5], ["abbreviatedman (he/him)", 5], ["PokerFace126", 4], ["Zaandaa", 4], ["Piechu", 4], ["jermcurry", 3], ["calvinfunfun", 3], ["DemaRogue", 3], ["Aedalus", 3], ["Schkitz", 2], ["XpertAcorn", 2], ["Thungon", 2], ["Malleable Frog", 2], ["Slaith", 2], ["scotchbonnet", 2], ["Simber", 2], ["Lobster (GMT-4)(Indiana)", 2]]}, "euler's fool": {"tribe": "HAMMER", "games": 10, "partners": [["Eletto21", 3], ["BW", 2], ["pooge", 2], ["Dr. Seal", 2], ["WillRevolt", 2], ["MentalMendel", 1], ["MrDrouf", 1], ["jermcurry", 1], ["nvt2508", 1], ["Matthijs", 1], ["BlazeBoy", 1], ["Agent Narcos", 1], ["SNCuller", 1], ["radiantchaos", 1], ["Davee_39", 1], ["Aedalus", 1], ["Lylethebrick", 1], ["Cosmic Cant", 1], ["Darkwonderer", 1], ["MrKent (UTC+7)", 1]]}, "WillRevolt": {"tribe": null, "games": 8, "partners": [["euler's fool", 2], ["pooge", 2], ["stockbot", 2], ["Dr. Seal", 1], ["Davee_39", 1], ["MrKent (UTC+7)", 1], ["Aeliott", 1], ["Extortionator (AUS)", 1], ["Nadav253", 1], ["Meryn", 1], ["trippingrannys", 1], ["mcauthor", 1], ["pwarren8590", 1], ["Slaith", 1], ["Chicken_X", 1], ["Darkwonderer", 1], ["Jalapeno", 1], ["BW", 1], ["RabbitWarlord", 1], ["Gregoola", 1]]}, "SEironed": {"tribe": null, "games": 3, "partners": [["Piechu", 1], ["Kvan_", 1], ["Lylethebrick", 1], ["Riverman(luigi)", 1], ["trippingrannys", 1], ["mcauthor", 1], ["Meryn", 1], ["KyloBot", 1], ["WyvernElement", 1]]}, "idyll": {"tribe": null, "games": 3, "partners": [["Tungsten", 1], ["Hurple", 1], ["BW", 1], ["Gregoola", 1], ["ChefBoyardee", 1], ["RabbitWarlord", 1], ["SNCuller", 1], ["pwarren8590", 1], ["fraaab", 1]]}, "Bustin": {"tribe": null, "games": 1, "partners": [["True American Patriot", 1], ["DemaRogue", 1], ["Cookies", 1]]}, "darkcat9000": {"tribe": null, "games": 6, "partners": [["MarcustheCat", 2], ["BW", 2], ["uwtron", 1], ["lumpyprol", 1], ["Aedalus", 1], ["pooge", 1], ["Dr. Seal", 1], ["Sharkat", 1], ["Eletto21", 1], ["fraaab", 1], ["radiantchaos", 1], ["Nadav253", 1], ["Matthijs", 1], ["jermcurry", 1], ["Lobster (GMT-4)(Indiana)", 1], ["scotchbonnet", 1]]}, "Litch Queen of Hyena Necrocracy": {"tribe": null, "games": 5, "partners": [["Davee_39", 2], ["Cosmic Cant", 2], ["DarthPuniceus (MonteCristo24601)", 1], ["BW", 1], ["pooge", 1], ["Schnaga", 1], ["MrDrouf", 1], ["benssoon", 1], ["Silver", 1], ["militech2078", 1], ["jakattak14", 1], ["Simber", 1], ["Nadav253", 1]]}, "batmaster": {"tribe": null, "games": 3, "partners": [["Zaandaa", 1], ["Aedalus", 1], ["Starhard_Fishrinse", 1], ["NattyKash", 1], ["lumpyprol", 1], ["Cosmic Cant", 1], ["Requiem", 1], ["Meryn", 1], ["mwalt92", 1]]}, "countthemsheep": {"tribe": null, "games": 5, "partners": [["Slaith", 1], ["Darkwonderer", 1], ["PokerFace126", 1], ["True American Patriot", 1], ["Aedalus", 1], ["BW", 1], ["Chicken_X", 1], ["Cookies", 1], ["KyloBot", 1], ["NattyKash", 1], ["abbreviatedman (he/him)", 1], ["Lylethebrick", 1], ["Kvan_", 1], ["House Addict", 1], ["trippingrannys", 1]]}, "abbreviatedman (he/him)": {"tribe": "TORCH", "games": 12, "partners": [["MentalMendel", 5], ["uwtron", 2], ["PokerFace126", 2], ["Piechu", 2], ["NattyKash", 2], ["Schnaga", 1], ["bendn", 1], ["SugieCube", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Thungon", 1], ["Plasma", 1], ["Schkitz", 1], ["talleyrand19", 1], ["Catzador", 1], ["Aedalus", 1], ["Cosmic Cant", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["pooge", 1], ["nvt2508", 1], ["DemaRogue", 1]]}, "Aedalus": {"tribe": "TORCH", "games": 17, "partners": [["kaiser", 4], ["Piechu", 4], ["MentalMendel", 3], ["BW", 3], ["PokerFace126", 3], ["DemaRogue", 2], ["Cosmic Cant", 2], ["Zaandaa", 2], ["trippingrannys", 2], ["Meryn", 2], ["WyvernElement", 2]]}, "MrKent (UTC+7)": {"tribe": "TORCH", "games": 21, "partners": [["jermcurry", 5], ["BW", 3], ["Schkitz", 2], ["trippingrannys", 2], ["PokerFace126", 2], ["KeyserSoze", 2], ["Lilac Teddy Bear", 2], ["pooge", 2], ["Cosmic Cant", 2], ["Eletto21", 2]]}, "Piechu": {"tribe": null, "games": 11, "partners": [["MentalMendel", 4], ["Aedalus", 4], ["BW", 3], ["kaiser", 3], ["abbreviatedman (he/him)", 2], ["PokerFace126", 2], ["uwtron", 2], ["DarthPuniceus (MonteCristo24601)", 1], ["Schnaga", 1], ["lumpyprol", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Zaandaa", 1], ["Meryn", 1], ["NattyKash", 1], ["SEironed", 1], ["Kvan_", 1], ["Lylethebrick", 1], ["IceeCream", 1], ["WyvernElement", 1], ["mwalt92", 1]]}, "NadtyLite": {"tribe": null, "games": 4, "partners": [["BW", 2], ["jermcurry", 1], ["MrKent (UTC+7)", 1], ["nvt2508", 1], ["Dr. Seal", 1], ["Starhard_Fishrinse", 1], ["MarcustheCat", 1], ["MrDrouf", 1], ["NattyKash", 1], ["Simber", 1], ["Lobster (GMT-4)(Indiana)", 1]]}, "KeyserSoze": {"tribe": null, "games": 11, "partners": [["SugieCube", 2], ["WyvernElement", 2], ["Simber", 2], ["MrKent (UTC+7)", 2], ["Chicken_X", 2], ["BW", 2], ["MrDrouf", 2], ["DemaRogue", 2]]}, "IcarusPanda (cringelordirl)": {"tribe": null, "games": 1, "partners": [["Chicken_X", 1], ["Lobster (GMT-4)(Indiana)", 1], ["MentalMendel", 1]]}, "scotchbonnet": {"tribe": "TORCH", "games": 16, "partners": [["BW", 3], ["Lylethebrick", 3], ["pooge", 2], ["Cosmic Cant", 2], ["DarthPuniceus (MonteCristo24601)", 2], ["MentalMendel", 2], ["jermcurry", 2], ["Zaandaa", 2], ["kaiser", 2], ["jakattak14", 2]]}, "kaiser": {"tribe": null, "games": 22, "partners": [["BW", 8], ["MentalMendel", 7], ["Aedalus", 4], ["Zaandaa", 4], ["MrDrouf", 3], ["DemaRogue", 3], ["PokerFace126", 3], ["uwtron", 3], ["Piechu", 3], ["scotchbonnet", 2], ["NattyKash", 2], ["jermcurry", 2]]}, "Dark Owl": {"tribe": null, "games": 3, "partners": [["Kvan_", 1], ["Cosmic Cant", 1], ["KyloBot", 1], ["Riverman(luigi)", 1], ["uwtron", 1], ["abbreviatedman (he/him)", 1], ["NattyKash", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["mcauthor", 1]]}, "DemaRogue": {"tribe": null, "games": 20, "partners": [["BW", 7], ["Schnaga", 4], ["jermcurry", 3], ["kaiser", 3], ["MentalMendel", 3], ["PokerFace126", 3], ["uwtron", 2], ["Aedalus", 2], ["NattyKash", 2], ["Starhard_Fishrinse", 2], ["KeyserSoze", 2]]}, "Cookies": {"tribe": null, "games": 10, "partners": [["Chicken_X", 2], ["Zaandaa", 1], ["calvinfunfun", 1], ["SSSS", 1], ["KeyserSoze", 1], ["SugieCube", 1], ["Geetus", 1], ["North Abbot (he/him/his)", 1], ["MagicDream", 1], ["Aedalus", 1], ["MrKent (UTC+7)", 1], ["Meryn", 1], ["plegbot", 1], ["Simber", 1], ["Lobster (GMT-4)(Indiana)", 1], ["AnOkayPotato", 1], ["True American Patriot", 1], ["Bustin", 1], ["DemaRogue", 1], ["countthemsheep", 1]]}, "AnOkayPotato": {"tribe": null, "games": 3, "partners": [["Simber", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Cookies", 1], ["talleyrand19", 1], ["uwtron", 1], ["kaiser", 1], ["Extortionator (AUS)", 1], ["smeichel", 1], ["mwalt92", 1]]}, "PokerFace126": {"tribe": "TORCH", "games": 24, "partners": [["MentalMendel", 4], ["Schkitz", 3], ["NattyKash", 3], ["kaiser", 3], ["DemaRogue", 3], ["Aedalus", 3], ["MrKent (UTC+7)", 2], ["True American Patriot", 2], ["abbreviatedman (he/him)", 2], ["jermcurry", 2], ["BW", 2], ["Extortionator (AUS)", 2], ["Piechu", 2], ["Slaith", 2], ["trippingrannys", 2], ["jakattak14", 2]]}, "Hurple": {"tribe": null, "games": 6, "partners": [["Nadav253", 2], ["Dekiru", 1], ["Eletto21", 1], ["euler's fool", 1], ["MrKent (UTC+7)", 1], ["stockbot", 1], ["Tungsten", 1], ["idyll", 1], ["BW", 1], ["SNCuller", 1], ["salo_solomon", 1], ["KingLuigiNL", 1], ["Silver", 1], ["Coola101", 1], ["Slaith", 1], ["Hasan", 1], ["Kethem", 1]]}, "Dr. Seal": {"tribe": null, "games": 5, "partners": [["euler's fool", 2], ["pooge", 1], ["darkcat9000", 1], ["Sharkat", 1], ["Gregoola", 1], ["fraaab", 1], ["MrDrouf", 1], ["SNCuller", 1], ["radiantchaos", 1], ["nvt2508", 1], ["NadtyLite", 1], ["Starhard_Fishrinse", 1], ["WillRevolt", 1], ["Davee_39", 1]]}, "Extortionator (AUS)": {"tribe": null, "games": 6, "partners": [["PokerFace126", 2], ["jermcurry", 1], ["pheobii", 1], ["WillRevolt", 1], ["Nadav253", 1], ["Meryn", 1], ["MrKent (UTC+7)", 1], ["trippingrannys", 1], ["talleyrand19", 1], ["AnOkayPotato", 1], ["mwalt92", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["True American Patriot", 1], ["Requiem", 1], ["pooge", 1], ["Moss", 1], ["MrDrouf", 1]]}, "Davee_39": {"tribe": null, "games": 7, "partners": [["Litch Queen of Hyena Necrocracy", 2], ["Cosmic Cant", 2], ["Simber", 1], ["Requiem", 1], ["Starhard_Fishrinse", 1], ["euler's fool", 1], ["WillRevolt", 1], ["Dr. Seal", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["BW", 1], ["Gregoola", 1], ["salo_solomon", 1], ["RabbitWarlord", 1], ["Slaith", 1], ["Briony", 1], ["Schnaga", 1], ["SNCuller", 1], ["jakattak14", 1], ["punkstarman", 1]]}, "Kvan_": {"tribe": null, "games": 6, "partners": [["Cosmic Cant", 2], ["Lylethebrick", 2], ["Dark Owl", 1], ["KyloBot", 1], ["SEironed", 1], ["Piechu", 1], ["countthemsheep", 1], ["House Addict", 1], ["trippingrannys", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["theSOFLY", 1], ["jonismiff", 1], ["magiczamboni", 1], ["pwarren8590", 1], ["scotchbonnet", 1], ["turmoilbyrd", 1]]}, "tentacultist_": {"tribe": null, "games": 1, "partners": [["kaiser", 1], ["DemaRogue", 1], ["PokerFace126", 1]]}, "stockbot": {"tribe": null, "games": 5, "partners": [["WillRevolt", 2], ["trippingrannys", 1], ["mcauthor", 1], ["talleyrand19", 1], ["MrKent (UTC+7)", 1], ["Cosmic Cant", 1], ["Dekiru", 1], ["Hurple", 1], ["Nadav253", 1], ["Gregoola", 1], ["lumpyprol", 1], ["SNCuller", 1], ["militech2078", 1], ["KeyserSoze", 1]]}, "Rho Sternj\u00e4ger": {"tribe": null, "games": 1, "partners": [["Gregoola", 1], ["nvt2508", 1], ["Aeliott", 1]]}, "ChefBoyardee": {"tribe": null, "games": 4, "partners": [["SNCuller", 1], ["Dekiru", 1], ["MrDrouf", 1], ["Slaith", 1], ["militech2078", 1], ["fraaab", 1], ["Gregoola", 1], ["idyll", 1], ["RabbitWarlord", 1], ["pwarren8590", 1], ["euler's fool", 1], ["Nadav253", 1]]}, "House Addict": {"tribe": null, "games": 3, "partners": [["Dekiru", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["Chicken_X", 1], ["talleyrand19", 1], ["Simber", 1], ["DemaRogue", 1], ["countthemsheep", 1], ["Kvan_", 1], ["trippingrannys", 1]]}, "Quents": {"tribe": null, "games": 3, "partners": [["pooge", 1], ["militech2078", 1], ["plegbot", 1], ["Jalapeno", 1], ["Nadav253", 1], ["Moss", 1], ["Gregoola", 1], ["MrKent (UTC+7)", 1], ["MrDrouf", 1]]}, "smeichel": {"tribe": null, "games": 3, "partners": [["Chicken_X", 1], ["DemaRogue", 1], ["Lylethebrick", 1], ["uwtron", 1], ["kaiser", 1], ["AnOkayPotato", 1], ["Simber", 1], ["Requiem", 1], ["PokerFace126", 1]]}, "Sweenss": {"tribe": null, "games": 1, "partners": [["Aedalus", 1], ["kaiser", 1], ["Meryn", 1]]}, "trippingrannys": {"tribe": null, "games": 16, "partners": [["MrKent (UTC+7)", 2], ["Simber", 2], ["BW", 2], ["Aedalus", 2], ["Meryn", 2], ["uwtron", 2], ["mcauthor", 2], ["PokerFace126", 2], ["Riverman(luigi)", 2]]}, "Nadav253": {"tribe": "TORCH", "games": 14, "partners": [["MrDrouf", 3], ["uwtron", 2], ["Dias", 2], ["Eletto21", 2], ["Hurple", 2], ["Slaith", 1], ["SSSS", 1], ["nvt2508", 1], ["BlazeBoy", 1], ["Kernel_", 1], ["radiantchaos", 1], ["darkcat9000", 1], ["Matthijs", 1], ["pooge", 1], ["MrKent (UTC+7)", 1], ["WillRevolt", 1], ["Extortionator (AUS)", 1], ["Meryn", 1], ["Schnaga", 1], ["DemaRogue", 1]]}, "salo_solomon": {"tribe": null, "games": 4, "partners": [["Gregoola", 2], ["jermcurry", 1], ["MarcustheCat", 1], ["SNCuller", 1], ["Hurple", 1], ["KingLuigiNL", 1], ["Davee_39", 1], ["RabbitWarlord", 1], ["benssoon", 1], ["pooge", 1], ["Eletto21", 1]]}, "turmoilbyrd": {"tribe": null, "games": 3, "partners": [["Riverman(luigi)", 1], ["uwtron", 1], ["Cookies", 1], ["aaron_dangerman", 1], ["BW", 1], ["coyote", 1], ["pwarren8590", 1], ["scotchbonnet", 1], ["Kvan_", 1]]}, "XpertAcorn": {"tribe": null, "games": 2, "partners": [["MentalMendel", 2], ["calvinfunfun", 1], ["BW", 1], ["Schkitz", 1], ["PokerFace126", 1]]}, "Lylethebrick": {"tribe": "TORCH", "games": 17, "partners": [["Chicken_X", 4], ["NattyKash", 3], ["scotchbonnet", 3], ["lumpyprol", 2], ["jermcurry", 2], ["talleyrand19", 2], ["Cosmic Cant", 2], ["Kvan_", 2]]}, "Meryn": {"tribe": null, "games": 13, "partners": [["WyvernElement", 3], ["BW", 3], ["trippingrannys", 2], ["Aedalus", 2], ["uwtron", 2], ["NattyKash", 2], ["talleyrand19", 1], ["Lylethebrick", 1], ["Schnaga", 1], ["scotchbonnet", 1], ["MrDrouf", 1], ["KeyserSoze", 1], ["DemaRogue", 1], ["WillRevolt", 1], ["Extortionator (AUS)", 1], ["Nadav253", 1], ["Zaandaa", 1], ["Piechu", 1], ["MrKent (UTC+7)", 1], ["Cookies", 1]]}, "calvinfunfun": {"tribe": null, "games": 7, "partners": [["MentalMendel", 3], ["BW", 3], ["MrKent (UTC+7)", 1], ["PokerFace126", 1], ["Zaandaa", 1], ["Cookies", 1], ["SSSS", 1], ["XpertAcorn", 1], ["MagicDream", 1], ["kaiser", 1], ["Itay Chang", 1], ["Simber", 1], ["Empress Octavia", 1], ["WyvernElement", 1], ["Thungon", 1], ["Requiem", 1], ["stephkuriboh", 1]]}, "Purplefrowns": {"tribe": null, "games": 4, "partners": [["Zaandaa", 1], ["Schkitz", 1], ["MrKent (UTC+7)", 1], ["talleyrand19", 1], ["Chicken_X", 1], ["Requiem", 1], ["Riverman(luigi)", 1], ["lumpyprol", 1], ["Cosmic Cant", 1], ["True American Patriot", 1], ["PokerFace126", 1], ["Rish", 1]]}, "BW": {"tribe": "HAMMER", "games": 58, "partners": [["jermcurry", 14], ["MentalMendel", 14], ["MrDrouf", 12], ["kaiser", 8], ["Zaandaa", 7], ["DemaRogue", 7], ["Schnaga", 5], ["Eletto21", 4], ["Lilac Teddy Bear", 4], ["MrKent (UTC+7)", 3], ["calvinfunfun", 3], ["Chicken_X", 3], ["MarcustheCat", 3], ["scotchbonnet", 3], ["WyvernElement", 3], ["Aedalus", 3], ["Meryn", 3], ["Piechu", 3]]}, "SunkistDragon": {"tribe": null, "games": 1, "partners": [["jermcurry", 1], ["MentalMendel", 1], ["Lylethebrick", 1]]}, "Malleable Frog": {"tribe": null, "games": 4, "partners": [["MentalMendel", 2], ["scotchbonnet", 1], ["SSSS", 1], ["Cosmic Cant", 1], ["Slaith", 1], ["DemaRogue", 1], ["PokerFace126", 1], ["Thungon", 1], ["jazmorow", 1], ["Zaandaa", 1], ["BW", 1]]}, "stephkuriboh": {"tribe": null, "games": 4, "partners": [["Schkitz", 2], ["talleyrand19", 1], ["Simber", 1], ["trippingrannys", 1], ["Catzador", 1], ["Cosmic Cant", 1], ["jermcurry", 1], ["MagicDream", 1], ["Requiem", 1], ["calvinfunfun", 1], ["BW", 1]]}, "Lilac Teddy Bear": {"tribe": null, "games": 5, "partners": [["BW", 4], ["jermcurry", 2], ["MrKent (UTC+7)", 2], ["nvt2508", 1], ["Lobster (GMT-4)(Indiana)", 1], ["Schnaga", 1], ["Eletto21", 1], ["DemaRogue", 1], ["Chicken_X", 1], ["MarcustheCat", 1]]}, "Catzador": {"tribe": null, "games": 3, "partners": [["Schkitz", 1], ["stephkuriboh", 1], ["Cosmic Cant", 1], ["Gregoola", 1], ["Schnaga", 1], ["Sharkat", 1], ["talleyrand19", 1], ["MentalMendel", 1], ["abbreviatedman (he/him)", 1]]}, "Thungon": {"tribe": null, "games": 8, "partners": [["Schkitz", 2], ["jermcurry", 2], ["MentalMendel", 2], ["BW", 2], ["MrKent (UTC+7)", 1], ["Plasma", 1], ["Canyon", 1], ["Eletto21", 1], ["True American Patriot", 1], ["NattyKash", 1], ["Lylethebrick", 1], ["BlazeBoy", 1], ["MrDrouf", 1], ["uwtron", 1], ["Lobster (GMT-4)(Indiana)", 1], ["abbreviatedman (he/him)", 1], ["PokerFace126", 1], ["Malleable Frog", 1], ["jazmorow", 1], ["calvinfunfun", 1]]}, "EnzotheBenzo": {"tribe": null, "games": 4, "partners": [["talleyrand19", 1], ["BW", 1], ["Geetus", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["MentalMendel", 1], ["jazmorow", 1], ["uwtron", 1], ["Schkitz", 1], ["DemaRogue", 1], ["lumpyprol", 1], ["Requiem", 1], ["Lylethebrick", 1]]}, "RabbitWarlord": {"tribe": null, "games": 8, "partners": [["BW", 2], ["Eletto21", 2], ["Gregoola", 2], ["North Abbot (he/him/his)", 1], ["NattyKash", 1], ["Tungsten", 1], ["pwarren8590", 1], ["True American Patriot", 1], ["MentalMendel", 1], ["fraaab", 1], ["Jalapeno", 1], ["WillRevolt", 1], ["idyll", 1], ["ChefBoyardee", 1], ["Davee_39", 1], ["salo_solomon", 1], ["Slaith", 1], ["PokerFace126", 1], ["CUA", 1], ["Nadav253", 1]]}, "Matthijs": {"tribe": null, "games": 3, "partners": [["pooge", 1], ["nvt2508", 1], ["euler's fool", 1], ["Gregoola", 1], ["Kernel_", 1], ["Agent Narcos", 1], ["radiantchaos", 1], ["darkcat9000", 1], ["Nadav253", 1]]}, "bendn": {"tribe": null, "games": 6, "partners": [["jermcurry", 3], ["MrDrouf", 2], ["uwtron", 2], ["Schnaga", 1], ["abbreviatedman (he/him)", 1], ["SugieCube", 1], ["BW", 1], ["NattyKash", 1], ["SSSS", 1], ["Riverman(luigi)", 1], ["MarcustheCat", 1], ["Aedalus", 1], ["kaiser", 1], ["DemaRogue", 1]]}, "Empress Octavia": {"tribe": null, "games": 2, "partners": [["jermcurry", 1], ["Aedalus", 1], ["MrKent (UTC+7)", 1], ["Simber", 1], ["calvinfunfun", 1], ["WyvernElement", 1]]}, "ChopieTheCat": {"tribe": null, "games": 1, "partners": [["MrKent (UTC+7)", 1], ["kaiser", 1], ["Geetus", 1]]}, "BlazeBoy": {"tribe": null, "games": 3, "partners": [["Dias", 1], ["nvt2508", 1], ["Nadav253", 1], ["NattyKash", 1], ["Lylethebrick", 1], ["Thungon", 1], ["Eletto21", 1], ["euler's fool", 1], ["Agent Narcos", 1]]}, "H\u1ed3 H\u00e0 Nguy\u1ec5n": {"tribe": null, "games": 3, "partners": [["jermcurry", 1], ["Simber", 1], ["pheobii", 1], ["Dias", 1], ["pooge", 1], ["scotchbonnet", 1], ["Lylethebrick", 1], ["jazmorow", 1], ["Rish", 1]]}, "Itay Chang": {"tribe": null, "games": 2, "partners": [["MagicDream", 1], ["kaiser", 1], ["calvinfunfun", 1], ["Chicken_X", 1], ["KeyserSoze", 1], ["BW", 1]]}, "Sharkat": {"tribe": null, "games": 3, "partners": [["SNCuller", 1], ["SugieCube", 1], ["fraaab", 1], ["pooge", 1], ["darkcat9000", 1], ["Dr. Seal", 1], ["Gregoola", 1], ["Schnaga", 1], ["Catzador", 1]]}, "jazmorow": {"tribe": null, "games": 4, "partners": [["pooge", 2], ["scotchbonnet", 1], ["MrDrouf", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["MentalMendel", 1], ["EnzotheBenzo", 1], ["Dias", 1], ["H\u1ed3 H\u00e0 Nguy\u1ec5n", 1], ["PokerFace126", 1], ["Malleable Frog", 1], ["Thungon", 1]]}, "Rish": {"tribe": null, "games": 3, "partners": [["True American Patriot", 1], ["PokerFace126", 1], ["Purplefrowns", 1], ["scotchbonnet", 1], ["Lylethebrick", 1], ["H\u1ed3 H\u00e0 Nguy\u1ec5n", 1], ["Slaith", 1], ["lumpyprol", 1], ["Lobster (GMT-4)(Indiana)", 1]]}, "SSSS": {"tribe": null, "games": 4, "partners": [["Slaith", 1], ["uwtron", 1], ["Nadav253", 1], ["Zaandaa", 1], ["Cookies", 1], ["calvinfunfun", 1], ["jermcurry", 1], ["NattyKash", 1], ["bendn", 1], ["scotchbonnet", 1], ["Malleable Frog", 1], ["Cosmic Cant", 1]]}, "Sai S D": {"tribe": null, "games": 1, "partners": [["Schkitz", 1], ["PokerFace126", 1], ["Happy^!", 1]]}, "Agent Narcos": {"tribe": null, "games": 3, "partners": [["Gregoola", 1], ["Kernel_", 1], ["Matthijs", 1], ["Eletto21", 1], ["euler's fool", 1], ["BlazeBoy", 1], ["SNCuller", 1], ["MarcustheCat", 1], ["MrDrouf", 1]]}, "SugieCube": {"tribe": null, "games": 7, "partners": [["KeyserSoze", 2], ["Schnaga", 2], ["SNCuller", 2], ["BW", 2], ["MrDrouf", 2], ["Simber", 1], ["WyvernElement", 1], ["abbreviatedman (he/him)", 1], ["bendn", 1], ["Zaandaa", 1], ["MagicDream", 1], ["Sharkat", 1], ["fraaab", 1], ["Cookies", 1], ["Geetus", 1], ["jermcurry", 1]]}, "Moss": {"tribe": null, "games": 3, "partners": [["pooge", 1], ["Extortionator (AUS)", 1], ["MrDrouf", 1], ["SNCuller", 1], ["Darkwonderer", 1], ["MrKent (UTC+7)", 1], ["Jalapeno", 1], ["Quents", 1], ["Nadav253", 1]]}, "Canyon": {"tribe": null, "games": 2, "partners": [["jermcurry", 1], ["MentalMendel", 1], ["BW", 1], ["Plasma", 1], ["Schkitz", 1], ["Thungon", 1]]}, "khaanh": {"tribe": null, "games": 1, "partners": [["MrKent (UTC+7)", 1], ["trippingrannys", 1], ["icedryst", 1]]}, "Thewy": {"tribe": null, "games": 1, "partners": [["jermcurry", 1], ["trippingrannys", 1], ["BW", 1]]}, "Happy^!": {"tribe": null, "games": 1, "partners": [["Schkitz", 1], ["PokerFace126", 1], ["Sai S D", 1]]}, "KingLuigiNL": {"tribe": null, "games": 3, "partners": [["SNCuller", 1], ["Hurple", 1], ["salo_solomon", 1], ["Briony", 1], ["Coola101", 1], ["PokerFace126", 1], ["Gregoola", 1], ["Silver", 1], ["punkstarman", 1]]}, "plegbot": {"tribe": null, "games": 4, "partners": [["MrKent (UTC+7)", 1], ["Cookies", 1], ["Meryn", 1], ["pwarren8590", 1], ["Darkwonderer", 1], ["BW", 1], ["pooge", 1], ["militech2078", 1], ["Quents", 1], ["lumpyprol", 1], ["Eletto21", 1], ["KeyserSoze", 1]]}, "fraaab": {"tribe": null, "games": 6, "partners": [["SNCuller", 2], ["Eletto21", 2], ["Sharkat", 1], ["SugieCube", 1], ["MarcustheCat", 1], ["darkcat9000", 1], ["Gregoola", 1], ["Dr. Seal", 1], ["MrDrouf", 1], ["MentalMendel", 1], ["RabbitWarlord", 1], ["Slaith", 1], ["militech2078", 1], ["ChefBoyardee", 1], ["pwarren8590", 1], ["idyll", 1]]}, "coyote": {"tribe": null, "games": 6, "partners": [["uwtron", 2], ["Slaith", 1], ["xinoehp512", 1], ["jakattak14", 1], ["PokerFace126", 1], ["trippingrannys", 1], ["Gregoola", 1], ["bunniesandcandy", 1], ["talleyrand19", 1], [".doe", 1], ["lumpyprol", 1], ["aaron_dangerman", 1], ["turmoilbyrd", 1], ["BW", 1], ["Chicken_X", 1], ["Cosmic Cant", 1], ["Starhard_Fishrinse", 1]]}, "Jed": {"tribe": null, "games": 5, "partners": [["sda1611", 2], ["SNCuller", 1], ["Gregoola", 1], ["Silver", 1], ["aaron_dangerman", 1], ["clinicalindication", 1], ["Riverman(luigi)", 1], ["fajfar", 1], ["trippingrannys", 1], ["lumpyprol", 1], ["BW", 1], ["Chicken_X", 1], ["scotchbonnet", 1], ["Lylethebrick", 1]]}, "mwalt92": {"tribe": null, "games": 3, "partners": [["talleyrand19", 1], ["AnOkayPotato", 1], ["Extortionator (AUS)", 1], ["Requiem", 1], ["batmaster", 1], ["Meryn", 1], ["Aedalus", 1], ["Piechu", 1], ["PokerFace126", 1]]}, "Geetus": {"tribe": null, "games": 3, "partners": [["talleyrand19", 1], ["BW", 1], ["EnzotheBenzo", 1], ["KeyserSoze", 1], ["Cookies", 1], ["SugieCube", 1], ["MrKent (UTC+7)", 1], ["kaiser", 1], ["ChopieTheCat", 1]]}, "punkstarman": {"tribe": null, "games": 3, "partners": [["benssoon", 1], ["Simber", 1], ["Hasan", 1], ["SNCuller", 1], ["jakattak14", 1], ["Davee_39", 1], ["Gregoola", 1], ["Silver", 1], ["KingLuigiNL", 1]]}, "icedryst": {"tribe": null, "games": 1, "partners": [["MrKent (UTC+7)", 1], ["trippingrannys", 1], ["khaanh", 1]]}, "Cosmic Cant": {"tribe": null, "games": 18, "partners": [["True American Patriot", 2], ["scotchbonnet", 2], ["Riverman(luigi)", 2], ["lumpyprol", 2], ["MrKent (UTC+7)", 2], ["Aedalus", 2], ["WyvernElement", 2], ["BW", 2], ["Lylethebrick", 2], ["Chicken_X", 2], ["Kvan_", 2], ["Litch Queen of Hyena Necrocracy", 2], ["Davee_39", 2]]}, "Starhard_Fishrinse": {"tribe": null, "games": 9, "partners": [["Simber", 2], ["Zaandaa", 2], ["DemaRogue", 2], ["DarthPuniceus (MonteCristo24601)", 2], ["nvt2508", 1], ["Requiem", 1], ["NadtyLite", 1], ["Dr. Seal", 1], ["Davee_39", 1], ["batmaster", 1], ["Aedalus", 1], ["jermcurry", 1], ["BW", 1], ["MentalMendel", 1], ["abbreviatedman (he/him)", 1], ["lumpyprol", 1], ["clinicalindication", 1], ["Chicken_X", 1], ["coyote", 1], ["Cosmic Cant", 1]]}, "jonismiff": {"tribe": null, "games": 3, "partners": [["DarthPuniceus (MonteCristo24601)", 1], ["theSOFLY", 1], ["Kvan_", 1], [".doe", 1], ["bunniesandcandy", 1], ["scotchbonnet", 1], ["magiczamboni", 1], ["uwtron", 1], ["trippingrannys", 1]]}, "KyloBot": {"tribe": null, "games": 3, "partners": [["Dark Owl", 1], ["Kvan_", 1], ["Cosmic Cant", 1], ["Chicken_X", 1], ["countthemsheep", 1], ["Cookies", 1], ["SEironed", 1], ["Meryn", 1], ["WyvernElement", 1]]}, "Aeliott": {"tribe": null, "games": 2, "partners": [["pooge", 1], ["WillRevolt", 1], ["MrKent (UTC+7)", 1], ["Gregoola", 1], ["nvt2508", 1], ["Rho Sternj\u00e4ger", 1]]}, "mcauthor": {"tribe": null, "games": 5, "partners": [["trippingrannys", 2], ["WillRevolt", 1], ["stockbot", 1], ["lumpyprol", 1], ["PokerFace126", 1], ["Lylethebrick", 1], ["Riverman(luigi)", 1], ["NattyKash", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["SEironed", 1], ["Dark Owl", 1], ["talleyrand19", 1], ["IceeCream", 1], ["kaiser", 1]]}, "sda1611": {"tribe": null, "games": 5, "partners": [["Jed", 2], ["Slaith", 1], ["DarthPuniceus (MonteCristo24601)", 1], ["Lylethebrick", 1], ["aaron_dangerman", 1], ["clinicalindication", 1], ["Chicken_X", 1], ["theSOFLY", 1], ["Cookies", 1], ["fajfar", 1], ["xinoehp512", 1], ["Cosmic Cant", 1], ["lumpyprol", 1], ["BW", 1]]}, "WyvernElement": {"tribe": null, "games": 12, "partners": [["BW", 3], ["Meryn", 3], ["KeyserSoze", 2], ["Simber", 2], ["Chicken_X", 2], ["True American Patriot", 2], ["Cosmic Cant", 2], ["uwtron", 2], ["Aedalus", 2]]}, "MrDrouf": {"tribe": "HAMMER", "games": 29, "partners": [["BW", 12], ["jermcurry", 6], ["MentalMendel", 5], ["SNCuller", 4], ["Schnaga", 4], ["kaiser", 3], ["pooge", 3], ["Nadav253", 3], ["bendn", 2], ["Eletto21", 2], ["SugieCube", 2], ["uwtron", 2], ["MarcustheCat", 2], ["Gregoola", 2], ["KeyserSoze", 2]]}}};
+    window.NETWORK_CONFIG = {"colors": {"other_tribe": "#B8681A", "same_tribe": "#7B7D10", "unaligned": "#4a5568"}, "max_partners": 20, "min_partners": 8, "tribe_names": ["TEA", "BAG", "SWORD", "COINS", "HAMMER", "CROSSBOW", "BOOT", "TORCH", "CLUB"], "tribes": {"BAG": {"icon": "assets/items/bag.png"}, "BOOT": {"icon": "assets/items/boot.png"}, "CLUB": {"icon": "assets/items/club.png"}, "COINS": {"icon": "assets/items/coins.png"}, "CROSSBOW": {"icon": "assets/items/crossbow.png"}, "HAMMER": {"icon": "assets/items/hammer.png"}, "SWORD": {"icon": "assets/items/sword.png"}, "TEA": {"icon": "assets/items/tea.png"}, "TORCH": {"icon": "assets/items/torch.png"}}};
+</script>
+
+
+	<script>
+		if (
+			window.location.hostname === 'localhost' ||
+			window.location.hostname === '127.0.0.1' ||
+			window.location.href.includes('rootelo-dev') ||
+			window.location.href.includes('rootelo-test')
+		) {
+			window.goatcounter = { no_onload: true };
+		}
+	</script>
+	<script data-goatcounter="https://tricholome.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

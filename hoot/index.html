@@ -335,7 +335,7 @@
 							
 								
 								<option value="../hoot/index.html"
-										data-no-homelands
+										
 										selected
 										>
 									HOOT RANKINGS
@@ -673,6 +673,9 @@
         <input type="checkbox" id="tierFilterCheckbox" checked autocomplete="off">
         <label for="tierFilterCheckbox">Show tierless players</label>
 		
+		<input type="checkbox" id="spotFrogsCheckbox" autocomplete="off">
+        <label for="spotFrogsCheckbox">Spot the frogs</label>
+		
     </div>
 
     <table id="leaderboard" class="display nowrap" style="width:100%">
@@ -692,8 +695,8 @@
         <tbody>
             
             <tr data-tier="fox" 
-                 
-                class="">
+                data-settler="true" 
+                class=" settler-row">
                 <td>1</td>
                 <td>
                     
@@ -707,6 +710,14 @@
                     
 
                     
+						<a href="javascript:void(0)" 
+						   onclick="openTierModal('frog', 'BW', 'hammer')" 
+						   class="tier-anchor-link frog-leader-icon">
+							<div class="tier-icon-container">
+								<img src="../assets/icons/frog.webp" alt="frog">
+							</div>
+						</a>
+					
                 </td>
                 <td>BW</td>
                 <td>1414</td>
@@ -744,8 +755,8 @@
             </tr>
             
             <tr data-tier="rabbit" 
-                 
-                class="">
+                data-settler="true" 
+                class=" settler-row">
                 <td>3</td>
                 <td>
                     
@@ -759,6 +770,14 @@
                     
 
                     
+						<a href="javascript:void(0)" 
+						   onclick="openTierModal('frog', 'uwtron', 'torch')" 
+						   class="tier-anchor-link frog-leader-icon">
+							<div class="tier-icon-container">
+								<img src="../assets/icons/frog.webp" alt="frog">
+							</div>
+						</a>
+					
                 </td>
                 <td>uwtron</td>
                 <td>1357</td>
@@ -3657,7 +3676,7 @@
 						</a>
 					</span>
 				</div>
-				<div class="footer-date">Updated on 2026-11-29 14:59 UTC</div>
+				<div class="footer-date">Updated on 2026-11-29 15:04 UTC</div>
 			</div>
 		</footer>
     </div>
